@@ -615,7 +615,7 @@
 		50D237BE79AB23D3E524C240 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				AI_BACKEND_BASE_URL = "";
+				AI_BACKEND_BASE_URL = "https://lifecompass-backend-beta.vercel.app";
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				CLANG_ANALYZER_NONNULL = YES;
 				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
@@ -731,7 +731,7 @@
 		F2435874C98A54955B3AD27C /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				AI_BACKEND_BASE_URL = "";
+				AI_BACKEND_BASE_URL = "https://lifecompass-backend-beta.vercel.app";
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				CLANG_ANALYZER_NONNULL = YES;
 				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;

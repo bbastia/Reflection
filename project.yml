@@ -10,7 +10,7 @@ settings:
     CURRENT_PROJECT_VERSION: 1
     SWIFT_VERSION: 5.9
     DEVELOPMENT_TEAM: 8Z3H6QBCHK
-    AI_BACKEND_BASE_URL: ""
+    AI_BACKEND_BASE_URL: "https://lifecompass-backend-beta.vercel.app"
 targets:
   LifeCompass:
     type: application
