@@ -3,6 +3,7 @@ import SwiftUI
 
 struct HomeView: View {
     @Environment(\.modelContext) private var modelContext
+    @AppStorage("judgeDemoEnabled") private var judgeDemoEnabled = false
 
     @Query(sort: \Goal.createdAt, order: .reverse) private var goals: [Goal]
     @Query(sort: \DailyLog.date, order: .reverse) private var logs: [DailyLog]
@@ -115,7 +116,9 @@ struct HomeView: View {
                 VStack(alignment: .leading, spacing: 4) {
                     HStack(spacing: NorthSpacing.xs) {
                         Eyebrow(text: "Compass Loop")
-                        if !compassDrafts.isEmpty || compassExperiments.contains(where: \.isActive) {
+                        if judgeDemoEnabled && compassDrafts.isEmpty && !compassExperiments.contains(where: \.isActive) {
+                            NorthStatusPill(title: "Demo ready", symbol: "sparkles", role: .success)
+                        } else if !compassDrafts.isEmpty || compassExperiments.contains(where: \.isActive) {
                             NorthStatusPill(title: "New", role: .primary)
                         }
                     }
@@ -146,6 +149,7 @@ struct HomeView: View {
         if compassExperiments.contains(where: \.isActive) { return "Your seven-day experiment is in motion." }
         if !compassDrafts.isEmpty { return "A private hypothesis is ready to review." }
         if let latest = compassLearnings.first { return latest.title }
+        if judgeDemoEnabled { return "Your 21-day story is ready to explore." }
         return "Look for a pattern worth testing."
     }
 
@@ -153,7 +157,8 @@ struct HomeView: View {
         if compassExperiments.contains(where: \.isActive) { return "Track the habit and keep logging your outcome." }
         if !compassDrafts.isEmpty { return "Edit the small experiment before you approve it." }
         if !compassLearnings.isEmpty { return "Your latest tested lesson is saved on this device." }
-        return "LifeCompass compares typed, dated records on your phone."
+        if judgeDemoEnabled { return "Open the evidence, review what leaves your phone, then generate live." }
+        return "\(AppBrand.name) compares typed, dated records on your phone."
     }
 
     // MARK: - Header
@@ -184,12 +189,13 @@ struct HomeView: View {
                         Circle().strokeBorder(AppColors.line, lineWidth: 1)
                     )
                     .overlay(
-                        Image(systemName: "bell")
+                        Image(systemName: "gearshape")
                             .font(.system(size: 14))
                             .foregroundStyle(AppColors.ink)
                     )
             }
             .buttonStyle(.plain)
+            .accessibilityLabel("Settings")
         }
         .padding(.horizontal, 22)
         .padding(.top, 4)

@@ -99,7 +99,7 @@ struct GoalDetailView: View {
             Button("Delete", role: .destructive, action: deleteGoal)
             Button("Cancel", role: .cancel) {}
         } message: {
-            Text("This removes the goal from your local LifeCompass data.")
+            Text("This removes the goal from your local \(AppBrand.name) data.")
         }
         .screenBackground()
         .task(id: goal.id) {

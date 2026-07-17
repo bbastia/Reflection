@@ -106,7 +106,7 @@ struct CompassEvidenceView: View {
             NorthPageHeader(
                 eyebrow: "Compass Loop · Collecting",
                 title: AttributedString("A pattern needs more evidence."),
-                detail: "Log outdoor time and a same-day stress score. LifeCompass waits for enough comparison days before suggesting anything."
+                detail: "Log outdoor time and a same-day stress score. \(AppBrand.name) waits for enough comparison days before suggesting anything."
             )
 
             VStack(alignment: .leading, spacing: NorthSpacing.md) {
@@ -150,6 +150,7 @@ struct CompassEvidenceView: View {
                 Eyebrow(text: "What leaves your phone")
                 disclosureRow(symbol: "checkmark", text: "Dated stress and outdoor measurements", color: AppColors.success)
                 disclosureRow(symbol: "checkmark", text: "Request-scoped evidence labels — not database IDs", color: AppColors.success)
+                disclosureRow(symbol: "shield", text: "A random installation token for abuse protection", color: AppColors.success)
                 disclosureRow(symbol: "xmark", text: "No name, location, goals, notes, or provider key", color: AppColors.health)
 
                 Divider().overlay(AppColors.divider)
@@ -174,6 +175,11 @@ struct CompassEvidenceView: View {
                     .font(.system(size: 10.5))
                     .foregroundStyle(AppColors.textTertiary)
                     .lineSpacing(2)
+
+                Link("Read the privacy policy", destination: AppLinks.privacyPolicy)
+                    .font(.system(size: 11, weight: .semibold))
+                    .foregroundStyle(AppColors.accent)
+                    .accessibilityHint("Opens in your browser")
             } else {
                 Eyebrow(text: "Private fallback")
                 disclosureRow(symbol: "lock", text: "Nothing leaves this phone", color: AppColors.success)
@@ -203,7 +209,7 @@ struct CompassEvidenceView: View {
                         .font(.system(size: 13, weight: .semibold))
                         .foregroundStyle(AppColors.textPrimary)
                 }
-                Text("LifeCompass will reject any answer that invents evidence or changes the experiment boundary.")
+                Text("\(AppBrand.name) will reject any answer that invents evidence or changes the experiment boundary.")
                     .font(.system(size: 11))
                     .foregroundStyle(AppColors.textTertiary)
             }

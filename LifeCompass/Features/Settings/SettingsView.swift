@@ -11,8 +11,10 @@ struct SettingsView: View {
     @AppStorage("weightUnitPreference") private var weightUnitPreference = "kg"
     @AppStorage("appTheme") private var appTheme = AppTheme.system.rawValue
     @AppStorage("hasCompletedOnboarding") private var hasCompletedOnboarding = true
+    @AppStorage("judgeDemoEnabled") private var judgeDemoEnabled = false
 
     @State private var showResetAlert = false
+    @State private var showJudgeDemoAlert = false
     @State private var resetErrorMessage: String?
     @State private var notificationAuthStatus: UNAuthorizationStatus = .notDetermined
 
@@ -21,10 +23,12 @@ struct SettingsView: View {
             VStack(alignment: .leading, spacing: 14) {
                 appBar
                 profileCard
+                judgeDemoSection
                 dailyTrackerSection
                 appearanceSection
                 preferencesSection
                 intelligenceSection
+                privacySection
                 dataSection
                 footer
             }
@@ -33,10 +37,11 @@ struct SettingsView: View {
         .scrollIndicators(.hidden)
         .navigationBarHidden(true)
         .screenBackground()
-        .alert("Reset LifeCompass data?", isPresented: $showResetAlert) {
+        .alert("Reset \(AppBrand.name) data?", isPresented: $showResetAlert) {
             Button("Reset", role: .destructive) {
                 do {
                     try SampleDataService.resetAllData(in: modelContext)
+                    judgeDemoEnabled = false
                     if sampleDataEnabled {
                         SampleDataService.seedIfNeeded(in: modelContext)
                     }
@@ -48,8 +53,16 @@ struct SettingsView: View {
         } message: {
             Text("This clears local goals, logs, actions, and reflections on this device.")
         }
+        .alert("Load the Judge Demo story?", isPresented: $showJudgeDemoAlert) {
+            Button(judgeDemoEnabled ? "Reload Demo" : "Load Demo", role: .destructive) {
+                loadJudgeDemo()
+            }
+            Button("Cancel", role: .cancel) {}
+        } message: {
+            Text("This replaces local data with a 21-day story that is ready for the real Compass generation flow. No AI answer is preloaded.")
+        }
         .alert(
-            "Couldn’t reset data",
+            "Couldn’t update data",
             isPresented: Binding(
                 get: { resetErrorMessage != nil },
                 set: { isPresented in
@@ -210,7 +223,7 @@ struct SettingsView: View {
                 )
 
             VStack(alignment: .leading, spacing: 2) {
-                Text("LifeCompass")
+                Text(AppBrand.name)
                     .font(.serif(20))
                     .tracking(-0.1)
                     .foregroundStyle(AppColors.ink)
@@ -421,6 +434,178 @@ struct SettingsView: View {
         .padding(.horizontal, 18)
     }
 
+    // MARK: - Judge demo
+    private var judgeDemoSection: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Eyebrow(text: "Submission preview")
+                .padding(.leading, 4)
+
+            VStack(alignment: .leading, spacing: 14) {
+                HStack(alignment: .top, spacing: 12) {
+                    RoundedRectangle(cornerRadius: 12, style: .continuous)
+                        .fill(LinearGradient(
+                            colors: [AppColors.accentSoft, AppColors.mindSoft],
+                            startPoint: .topLeading,
+                            endPoint: .bottomTrailing
+                        ))
+                        .frame(width: 42, height: 42)
+                        .overlay(
+                            Image(systemName: "sparkles.rectangle.stack")
+                                .font(.system(size: 17, weight: .medium))
+                                .foregroundStyle(AppColors.accent)
+                        )
+
+                    VStack(alignment: .leading, spacing: 4) {
+                        HStack(spacing: 8) {
+                            Text("Judge Demo")
+                                .font(.serif(19))
+                                .foregroundStyle(AppColors.ink)
+                            if judgeDemoEnabled {
+                                NorthStatusPill(title: "Ready", symbol: "checkmark", role: .success)
+                            }
+                        }
+                        Text("A 21-day story with enough evidence to demonstrate the complete Compass Loop.")
+                            .font(.system(size: 11.5))
+                            .foregroundStyle(AppColors.ink2)
+                            .lineSpacing(2)
+                    }
+                }
+
+                HStack(spacing: 8) {
+                    demoFeature("21 days", symbol: "calendar")
+                    demoFeature("Evidence ready", symbol: "chart.xyaxis.line")
+                    demoFeature("Live AI", symbol: "sparkles")
+                }
+
+                Button {
+                    Haptics.softTap()
+                    showJudgeDemoAlert = true
+                } label: {
+                    HStack {
+                        Text(judgeDemoEnabled ? "Reload demo story" : "Load demo story")
+                            .font(.system(size: 13, weight: .semibold))
+                        Spacer()
+                        Image(systemName: "arrow.right")
+                            .font(.system(size: 12, weight: .semibold))
+                    }
+                    .foregroundStyle(AppColors.paperHi)
+                    .padding(.horizontal, 16)
+                    .frame(minHeight: 44)
+                    .background(
+                        RoundedRectangle(cornerRadius: 14, style: .continuous)
+                            .fill(AppColors.accent)
+                    )
+                }
+                .buttonStyle(.plain)
+                .accessibilityHint("Replaces local data after confirmation")
+
+                Text("Loading the story never sends data. The evidence screen still requires explicit approval before contacting the secure backend.")
+                    .font(.system(size: 10.5))
+                    .foregroundStyle(AppColors.ink3)
+                    .lineSpacing(2)
+            }
+            .padding(18)
+            .premiumCard(elevated: true)
+        }
+        .padding(.horizontal, 18)
+    }
+
+    private func demoFeature(_ title: String, symbol: String) -> some View {
+        HStack(spacing: 5) {
+            Image(systemName: symbol)
+                .font(.system(size: 9, weight: .semibold))
+            Text(title)
+                .font(.system(size: 10.5, weight: .semibold))
+                .lineLimit(1)
+        }
+        .foregroundStyle(AppColors.ink2)
+        .padding(.horizontal, 9)
+        .padding(.vertical, 6)
+        .background(Capsule().fill(AppColors.ink.opacity(0.045)))
+        .accessibilityElement(children: .combine)
+    }
+
+    private func loadJudgeDemo() {
+        do {
+            try SampleDataService.loadJudgeDemo(in: modelContext)
+            sampleDataEnabled = true
+            judgeDemoEnabled = true
+            Haptics.success()
+        } catch {
+            resetErrorMessage = "The demo story could not be loaded. Your data was not changed."
+        }
+    }
+
+    // MARK: - Privacy and support
+    private var privacySection: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Eyebrow(text: "Privacy & support")
+                .padding(.leading, 4)
+
+            VStack(spacing: 0) {
+                Link(destination: AppLinks.privacyPolicy) {
+                    externalLinkRow(
+                        symbol: "hand.raised.fill",
+                        title: "Privacy policy",
+                        detail: "What stays private and what AI receives",
+                        tint: AppColors.mind
+                    )
+                }
+
+                divider
+
+                Link(destination: AppLinks.support) {
+                    externalLinkRow(
+                        symbol: "questionmark.bubble.fill",
+                        title: "Help & support",
+                        detail: "Troubleshooting and contact",
+                        tint: AppColors.accent
+                    )
+                }
+            }
+            .premiumCard()
+        }
+        .padding(.horizontal, 18)
+    }
+
+    private func externalLinkRow(
+        symbol: String,
+        title: String,
+        detail: String,
+        tint: Color
+    ) -> some View {
+        HStack(spacing: 14) {
+            RoundedRectangle(cornerRadius: 10, style: .continuous)
+                .fill(tint.opacity(0.12))
+                .frame(width: 34, height: 34)
+                .overlay(
+                    Image(systemName: symbol)
+                        .font(.system(size: 13, weight: .semibold))
+                        .foregroundStyle(tint)
+                )
+
+            VStack(alignment: .leading, spacing: 2) {
+                Text(title)
+                    .font(.system(size: 14, weight: .medium))
+                    .foregroundStyle(AppColors.ink)
+                Text(detail)
+                    .font(.system(size: 10.5))
+                    .foregroundStyle(AppColors.ink3)
+            }
+
+            Spacer(minLength: 8)
+
+            Image(systemName: "arrow.up.right")
+                .font(.system(size: 11, weight: .semibold))
+                .foregroundStyle(AppColors.ink3)
+        }
+        .padding(.horizontal, 18)
+        .frame(minHeight: 58)
+        .contentShape(Rectangle())
+        .accessibilityElement(children: .combine)
+        .accessibilityHint("Opens in your browser")
+    }
+
     // MARK: - Data
     private var dataSection: some View {
         VStack(alignment: .leading, spacing: 8) {
@@ -488,15 +673,20 @@ struct SettingsView: View {
     // MARK: - Footer
     private var footer: some View {
         VStack(spacing: 4) {
-            Text("LifeCompass")
+            Text(AppBrand.name)
                 .font(.serif(16))
                 .italic()
                 .foregroundStyle(AppColors.ink2)
-            Text("v2.0 · Small daily progress.")
+            Text("v\(releaseVersion) · Small daily progress.")
                 .font(.system(size: 11))
                 .foregroundStyle(AppColors.ink3)
         }
         .frame(maxWidth: .infinity)
         .padding(.top, 12)
+    }
+
+    private var releaseVersion: String {
+        Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String
+            ?? "1.0"
     }
 }

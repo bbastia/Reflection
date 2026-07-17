@@ -389,7 +389,7 @@ struct CreateEditHabitView: View {
             Text("Reminders are off")
                 .font(.system(size: 13, weight: .semibold))
                 .foregroundStyle(AppColors.ink)
-            Text("Notifications are disabled for LifeCompass. Enable them in Settings to receive reminders.")
+            Text("Notifications are disabled for \(AppBrand.name). Enable them in Settings to receive reminders.")
                 .font(.system(size: 12))
                 .foregroundStyle(AppColors.ink2)
             Button {

@@ -138,7 +138,7 @@ struct CompassActiveExperimentView: View {
             NorthPageHeader(
                 eyebrow: "Compass Loop · Experiment",
                 title: AttributedString(followUp.reason == .experimentInProgress ? "Your experiment is in motion." : "Your result is ready to review."),
-                detail: "LifeCompass calculates the follow-up locally from your habit completions and stress logs."
+                detail: "\(AppBrand.name) calculates the follow-up locally from your habit completions and stress logs."
             )
 
             VStack(alignment: .leading, spacing: NorthSpacing.md) {

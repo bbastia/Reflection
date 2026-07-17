@@ -1168,6 +1168,45 @@ final class CompassPersistenceTests: XCTestCase {
         XCTAssertEqual(try context.fetch(FetchDescriptor<Goal>()).count, 1)
         XCTAssertFalse(cancelledManagedNotifications)
     }
+
+    @MainActor
+    func testJudgeDemoSeedsEligibleEvidenceWithoutPreloadingAIAnswer() throws {
+        let container = try inMemoryContainer()
+        let context = container.mainContext
+        let now = utcDate(day: 17, hour: 12)
+        var cancelledManagedNotifications = false
+
+        try SampleDataService.loadJudgeDemo(
+            in: context,
+            now: now,
+            cancelNotifications: {
+                cancelledManagedNotifications = true
+            }
+        )
+
+        let logs = try context.fetch(FetchDescriptor<DailyLog>())
+        let calendar = Calendar.current
+        let end = calendar.date(
+            byAdding: .day,
+            value: 1,
+            to: calendar.startOfDay(for: now)
+        )!
+        let start = calendar.date(byAdding: .day, value: -28, to: end)!
+        let candidate = CompassLoopEngine.outdoorTimeStressCandidate(
+            from: logs,
+            window: DateInterval(start: start, end: end),
+            calendar: calendar
+        )
+
+        XCTAssertTrue(cancelledManagedNotifications)
+        XCTAssertTrue(CompassLoopEngine.validateEvidence(for: candidate).isEligible)
+        XCTAssertGreaterThanOrEqual(candidate.exposedOutcome.sampleCount, 3)
+        XCTAssertGreaterThanOrEqual(candidate.comparisonOutcome.sampleCount, 3)
+        XCTAssertEqual(try context.fetch(FetchDescriptor<Reflection>()).count, 1)
+        XCTAssertTrue(try context.fetch(FetchDescriptor<GeneratedCompass>()).isEmpty)
+        XCTAssertTrue(try context.fetch(FetchDescriptor<CompassExperiment>()).isEmpty)
+        XCTAssertTrue(try context.fetch(FetchDescriptor<CompassLearning>()).isEmpty)
+    }
 }
 
 private extension CompassPersistenceTests {

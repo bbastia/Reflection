@@ -55,7 +55,7 @@ struct OnboardingView: View {
         HStack {
             HStack(spacing: 8) {
                 compassMark
-                Text("LifeCompass")
+                Text(AppBrand.name)
                     .font(.serif(18))
                     .foregroundStyle(AppColors.ink)
             }
@@ -187,7 +187,7 @@ struct OnboardingView: View {
                     .foregroundStyle(AppColors.ink3)
             } else {
                 HStack(spacing: 4) {
-                    Text("Already use LifeCompass?")
+                    Text("Already use \(AppBrand.name)?")
                         .font(.system(size: 12))
                         .foregroundStyle(AppColors.ink3)
                     Button("Sign in") {}

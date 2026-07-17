@@ -20,7 +20,7 @@ targets:
     info:
       path: LifeCompass/Resources/Info.plist
       properties:
-        CFBundleDisplayName: LifeCompass
+        CFBundleDisplayName: LumaWithin
         AIBackendBaseURL: "$(AI_BACKEND_BASE_URL)"
         UILaunchScreen: {}
         UIApplicationSceneManifest:

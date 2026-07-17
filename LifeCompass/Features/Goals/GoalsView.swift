@@ -38,7 +38,7 @@ struct GoalsView: View {
                 if filteredGoals.isEmpty {
                     EmptyStateView(
                         title: "Start with one small goal.",
-                        message: "Create your first LifeCompass goal and the app will turn it into daily progress.",
+                        message: "Create your first \(AppBrand.name) goal and the app will turn it into daily progress.",
                         buttonTitle: "Create Your First Goal",
                         systemImage: "target"
                     ) {

@@ -56,7 +56,7 @@ enum CompassGenerationFailure: Error, Equatable {
         case .serviceUnavailable:
             "Your evidence is safe. Retry live generation or continue with the private fallback."
         case .invalidResponse:
-            "LifeCompass rejected an answer that did not match your evidence. Nothing was saved."
+            "\(AppBrand.name) rejected an answer that did not match your evidence. Nothing was saved."
         case .persistence:
             "The generated result was not stored. Your existing app data is unchanged."
         }

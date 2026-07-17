@@ -8,8 +8,63 @@ enum SampleDataService {
         let existing = (try? context.fetch(descriptor)) ?? []
         guard existing.isEmpty else { return }
 
+        insertSampleData(in: context, now: .now)
+
+        try? context.save()
+    }
+
+    static func loadJudgeDemo(
+        in context: ModelContext,
+        now: Date = .now,
+        save: (ModelContext) throws -> Void = { try $0.save() },
+        cancelNotifications: @MainActor () -> Void = {
+            NotificationService.cancelAllManaged()
+        }
+    ) throws {
+        do {
+            try deleteAllModels(in: context)
+            let goals = insertSampleData(in: context, now: now)
+            seedJudgeDemoEvidence(in: context, mind: goals.mind, now: now)
+            seedJudgeDemoReflection(in: context, now: now)
+            try save(context)
+        } catch {
+            context.rollback()
+            throw error
+        }
+        cancelNotifications()
+    }
+
+    static func resetAllData(
+        in context: ModelContext,
+        deleteModels: @MainActor (ModelContext) throws -> Void = {
+            try deleteAllModels(in: $0)
+        },
+        save: (ModelContext) throws -> Void = { try $0.save() },
+        cancelNotifications: @MainActor () -> Void = {
+            NotificationService.cancelAllManaged()
+        }
+    ) throws {
+        do {
+            try deleteModels(context)
+            try save(context)
+        } catch {
+            context.rollback()
+            throw error
+        }
+        cancelNotifications()
+    }
+}
+
+private extension SampleDataService {
+    struct SampleGoals {
+        let health: Goal
+        let money: Goal
+        let mind: Goal
+    }
+
+    @discardableResult
+    static func insertSampleData(in context: ModelContext, now: Date) -> SampleGoals {
         let calendar = Calendar.current
-        let now = Date()
 
         let healthYear = Goal(
             title: "Build a stronger health foundation",
@@ -104,31 +159,9 @@ enum SampleDataService {
         seedLogs(in: context, health: health, money: money, mind: mind, now: now)
         seedHabits(in: context, health: health, mind: mind, now: now)
 
-        try? context.save()
+        return SampleGoals(health: health, money: money, mind: mind)
     }
 
-    static func resetAllData(
-        in context: ModelContext,
-        deleteModels: @MainActor (ModelContext) throws -> Void = {
-            try deleteAllModels(in: $0)
-        },
-        save: (ModelContext) throws -> Void = { try $0.save() },
-        cancelNotifications: @MainActor () -> Void = {
-            NotificationService.cancelAllManaged()
-        }
-    ) throws {
-        do {
-            try deleteModels(context)
-            try save(context)
-        } catch {
-            context.rollback()
-            throw error
-        }
-        cancelNotifications()
-    }
-}
-
-private extension SampleDataService {
     static func deleteAllModels(in context: ModelContext) throws {
         try deleteAll(Goal.self, in: context)
         try deleteAll(DailyLog.self, in: context)
@@ -176,6 +209,73 @@ private extension SampleDataService {
                 context.insert(DailyLog(date: date, category: .mind, logType: .outdoorTime, value: 1, unit: "done", linkedGoalId: mind.id))
             }
         }
+    }
+
+    static func seedJudgeDemoEvidence(
+        in context: ModelContext,
+        mind: Goal,
+        now: Date
+    ) {
+        let calendar = Calendar.current
+        let startOfToday = calendar.startOfDay(for: now)
+        let outdoorStress = [4.2, 3.9, 4.6, 3.8, 4.4, 4.0, 4.7, 3.6, 4.3, 4.1, 4.5]
+        let comparisonStress = [7.2, 6.8, 7.5, 6.4, 7.0, 6.7, 7.8, 6.5, 7.1, 6.9]
+        var outdoorIndex = 0
+        var comparisonIndex = 0
+
+        for index in 0..<21 {
+            guard let day = calendar.date(
+                byAdding: .day,
+                value: -20 + index,
+                to: startOfToday
+            ) else { continue }
+
+            let isOutdoorDay = index.isMultiple(of: 2)
+            let stressValue: Double
+            if isOutdoorDay {
+                stressValue = outdoorStress[outdoorIndex]
+                outdoorIndex += 1
+                let outdoorDate = calendar.date(byAdding: .hour, value: 8, to: day) ?? day
+                context.insert(DailyLog(
+                    date: outdoorDate,
+                    category: .mind,
+                    logType: .outdoorTime,
+                    value: Double(18 + (index % 4) * 5),
+                    unit: "min",
+                    note: index == 12 ? "A short walk between meetings." : "Quiet outdoor reset.",
+                    linkedGoalId: mind.id,
+                    createdAt: outdoorDate
+                ))
+            } else {
+                stressValue = comparisonStress[comparisonIndex]
+                comparisonIndex += 1
+            }
+
+            let stressDate = calendar.date(byAdding: .hour, value: 19, to: day) ?? day
+            context.insert(DailyLog(
+                date: stressDate,
+                category: .mind,
+                logType: .stress,
+                value: stressValue,
+                unit: "score",
+                note: isOutdoorDay ? "Evening check-in after time outside." : "Evening check-in.",
+                linkedGoalId: mind.id,
+                createdAt: stressDate
+            ))
+        }
+    }
+
+    static func seedJudgeDemoReflection(in context: ModelContext, now: Date) {
+        let calendar = Calendar.current
+        let weekStart = calendar.dateInterval(of: .weekOfYear, for: now)?.start
+            ?? calendar.startOfDay(for: now)
+        context.insert(Reflection(
+            weekStartDate: weekStart,
+            wentWell: "Short outdoor breaks helped me return to work with a clearer head.",
+            blockers: "Back-to-back meetings made it easy to stay indoors all day.",
+            nextFocus: "Protect a small outdoor reset before the afternoon gets busy.",
+            createdAt: now
+        ))
     }
 
     static func deleteAll<T: PersistentModel>(

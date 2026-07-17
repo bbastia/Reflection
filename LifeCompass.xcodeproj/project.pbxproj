@@ -12,6 +12,7 @@
 		06020A2197271620246D9EA3 /* CompassLearning.swift in Sources */ = {isa = PBXBuildFile; fileRef = AE4D953016D164AC9BAB979F /* CompassLearning.swift */; };
 		0649A2B85B3E80C4C8DB042F /* CompassAPIClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB7A886E8484A9606D8C8AA1 /* CompassAPIClient.swift */; };
 		0B57AB76B5519A5746AF0638 /* LocalInsightEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7BADADBABB4D408116F7054 /* LocalInsightEngine.swift */; };
+		13C3BBD46B7D9E88DE87729C /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 8C3DD886B4F3513C6920A6E1 /* PrivacyInfo.xcprivacy */; };
 		1B3C6FF7C37779ADC2A7C499 /* ProgressEngineTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 697582A0EEAF75DC94239FEF /* ProgressEngineTests.swift */; };
 		1BCB507775EA99E65D5A742C /* CreateGoalView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CB56CB0ACB0E29136D560F32 /* CreateGoalView.swift */; };
 		1E72DA3A2E119DF33A5F8C6C /* DesignTokens.swift in Sources */ = {isa = PBXBuildFile; fileRef = 51D74C32BF5DAD24C93E6633 /* DesignTokens.swift */; };
@@ -41,6 +42,7 @@
 		6D8129844A0A9B42C27BEE98 /* CompassExperiment.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEBB9DF8E9A0FBD3EC501B54 /* CompassExperiment.swift */; };
 		6E1211667A4D80869568BDC9 /* CompassEnums.swift in Sources */ = {isa = PBXBuildFile; fileRef = FD334C939964FE6588B5EE94 /* CompassEnums.swift */; };
 		6E3180956FB6B12770A11294 /* CreateEditHabitView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 92B71FBB242CDFC3AF83AF6C /* CreateEditHabitView.swift */; };
+		7126E23614345A84BF13177E /* AppBrand.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0077075729318F6E11CBD590 /* AppBrand.swift */; };
 		74BC3558F0DE3FC3D4A7C756 /* NorthPage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 95676C1895040088152CC132 /* NorthPage.swift */; };
 		758AD375D908546AEE42F339 /* LifeCompassApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 336AF3E2741F7680C58E76FD /* LifeCompassApp.swift */; };
 		77EFA59671CFA474A3F149C6 /* DashboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 46D100E843ED475B77081D31 /* DashboardView.swift */; };
@@ -65,6 +67,7 @@
 		B12730DCEF903A94C8181D29 /* DailyLog.swift in Sources */ = {isa = PBXBuildFile; fileRef = 58FB3E03D31F3D02A8CB1171 /* DailyLog.swift */; };
 		BCB6B4C0D89122D1EBDF23E5 /* CompassAPIClientTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = BE258E23CACDC9225D737C92 /* CompassAPIClientTests.swift */; };
 		C39E8E34D692318F3291F936 /* QuickAddView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AE0D8173B9D17AF3E0520CB2 /* QuickAddView.swift */; };
+		C591D605F1A013759098AC8D /* AppLinks.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8085870D072DC72E21818FCD /* AppLinks.swift */; };
 		CB3F3A82E48EA432B511FAD4 /* HabitDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AAAEEDC432EA32EC92066879 /* HabitDetailView.swift */; };
 		CE8E42FED745FCDF57771B85 /* NorthControls.swift in Sources */ = {isa = PBXBuildFile; fileRef = F6189F4D506DFAEEE71D3C60 /* NorthControls.swift */; };
 		E18983408B5D314A5A999AF0 /* AIBackendConfigurationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2355F3DC631081BA0A27F829 /* AIBackendConfigurationTests.swift */; };
@@ -88,6 +91,7 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		0077075729318F6E11CBD590 /* AppBrand.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppBrand.swift; sourceTree = "<group>"; };
 		00C6BA820FD5B6C151F2D383 /* CardStyle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardStyle.swift; sourceTree = "<group>"; };
 		0A072B2757D4F7BAB29B4180 /* NotificationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationService.swift; sourceTree = "<group>"; };
 		1227B57E5017408DB3A423DD /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
@@ -112,7 +116,7 @@
 		550FC2013435AC8AD79738A3 /* CompassExperimentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CompassExperimentView.swift; sourceTree = "<group>"; };
 		58FB3E03D31F3D02A8CB1171 /* DailyLog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DailyLog.swift; sourceTree = "<group>"; };
 		5B4451AD893A7360FF4A0568 /* HabitsListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HabitsListView.swift; sourceTree = "<group>"; };
-		5CDC6F447F2BF82F0AE3E49F /* LifeCompass.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = LifeCompass.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		5CDC6F447F2BF82F0AE3E49F /* LifeCompass.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = LifeCompass.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		5DB9A8FE5DA0428C59824097 /* NorthPresentationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NorthPresentationTests.swift; sourceTree = "<group>"; };
 		697582A0EEAF75DC94239FEF /* ProgressEngineTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProgressEngineTests.swift; sourceTree = "<group>"; };
 		6AE16DB03041812BD30CECED /* CompassResponseValidatorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CompassResponseValidatorTests.swift; sourceTree = "<group>"; };
@@ -122,9 +126,11 @@
 		703F25BC7C60254D172A9092 /* GoalsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GoalsView.swift; sourceTree = "<group>"; };
 		787A82622E52B962716437B0 /* CompassContextBuilderTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CompassContextBuilderTests.swift; sourceTree = "<group>"; };
 		7F5DC372AA372A105CFC80E7 /* LocalInsightEngineTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalInsightEngineTests.swift; sourceTree = "<group>"; };
+		8085870D072DC72E21818FCD /* AppLinks.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppLinks.swift; sourceTree = "<group>"; };
 		846C8A9AE8EA88B66A904B59 /* CategoryCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CategoryCardView.swift; sourceTree = "<group>"; };
 		8556B56F21947930A90C4B22 /* AIBackendConfiguration.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AIBackendConfiguration.swift; sourceTree = "<group>"; };
 		85CA7D63C649B7D3A2589513 /* ProgressRingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProgressRingView.swift; sourceTree = "<group>"; };
+		8C3DD886B4F3513C6920A6E1 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		8CFCDFCBAFB1C45938E99F84 /* HabitCompletionServiceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HabitCompletionServiceTests.swift; sourceTree = "<group>"; };
 		92B71FBB242CDFC3AF83AF6C /* CreateEditHabitView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CreateEditHabitView.swift; sourceTree = "<group>"; };
 		95676C1895040088152CC132 /* NorthPage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NorthPage.swift; sourceTree = "<group>"; };
@@ -211,6 +217,7 @@
 			children = (
 				1B23CA95C1F403027C54642A /* Assets.xcassets */,
 				1227B57E5017408DB3A423DD /* Info.plist */,
+				8C3DD886B4F3513C6920A6E1 /* PrivacyInfo.xcprivacy */,
 			);
 			path = Resources;
 			sourceTree = "<group>";
@@ -355,6 +362,8 @@
 		E3B595B380F7C7A278362055 /* App */ = {
 			isa = PBXGroup;
 			children = (
+				0077075729318F6E11CBD590 /* AppBrand.swift */,
+				8085870D072DC72E21818FCD /* AppLinks.swift */,
 				336AF3E2741F7680C58E76FD /* LifeCompassApp.swift */,
 			);
 			path = App;
@@ -497,6 +506,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				F9B3C85A87904E04025D6F74 /* Assets.xcassets in Resources */,
+				13C3BBD46B7D9E88DE87729C /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -526,7 +536,9 @@
 			buildActionMask = 2147483647;
 			files = (
 				026DFF10CC05869635048FE0 /* AIBackendConfiguration.swift in Sources */,
+				7126E23614345A84BF13177E /* AppBrand.swift in Sources */,
 				A0158F90918429CFD6B1B960 /* AppColors.swift in Sources */,
+				C591D605F1A013759098AC8D /* AppLinks.swift in Sources */,
 				9B13F8C0EB20EB1D4577CD81 /* AppTheme.swift in Sources */,
 				825F94FCA051B964DFF281F7 /* CardStyle.swift in Sources */,
 				8311CE4F19CCEF8D59BD6603 /* CategoryCardView.swift in Sources */,
