@@ -1,0 +1,824 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		002534FE84411D953A21E947 /* CompassExperimentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 550FC2013435AC8AD79738A3 /* CompassExperimentView.swift */; };
+		026DFF10CC05869635048FE0 /* AIBackendConfiguration.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8556B56F21947930A90C4B22 /* AIBackendConfiguration.swift */; };
+		06020A2197271620246D9EA3 /* CompassLearning.swift in Sources */ = {isa = PBXBuildFile; fileRef = AE4D953016D164AC9BAB979F /* CompassLearning.swift */; };
+		0649A2B85B3E80C4C8DB042F /* CompassAPIClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB7A886E8484A9606D8C8AA1 /* CompassAPIClient.swift */; };
+		0B57AB76B5519A5746AF0638 /* LocalInsightEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7BADADBABB4D408116F7054 /* LocalInsightEngine.swift */; };
+		1B3C6FF7C37779ADC2A7C499 /* ProgressEngineTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 697582A0EEAF75DC94239FEF /* ProgressEngineTests.swift */; };
+		1BCB507775EA99E65D5A742C /* CreateGoalView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CB56CB0ACB0E29136D560F32 /* CreateGoalView.swift */; };
+		1E72DA3A2E119DF33A5F8C6C /* DesignTokens.swift in Sources */ = {isa = PBXBuildFile; fileRef = 51D74C32BF5DAD24C93E6633 /* DesignTokens.swift */; };
+		1EE6901925F6108EAA2F3417 /* CompassResponseValidatorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6AE16DB03041812BD30CECED /* CompassResponseValidatorTests.swift */; };
+		241126D688268567176AFA23 /* CompassLoopEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = BE7E9AD81FD121FA4D5DF546 /* CompassLoopEngine.swift */; };
+		270A2352EA1F673EEC4BBB79 /* CompassCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9BAB4001745D03EF3D8AAA5E /* CompassCoordinator.swift */; };
+		2B385061D8BFC5FB75D57A7C /* NorthPresentationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5DB9A8FE5DA0428C59824097 /* NorthPresentationTests.swift */; };
+		2C02CA300A704F161DD81E36 /* CompassExperimentCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC5C4B859E7835FAA5D61CB3 /* CompassExperimentCoordinator.swift */; };
+		2D336715ABE6CED5770B17FF /* DailyAction.swift in Sources */ = {isa = PBXBuildFile; fileRef = AC073F891D1AC2FD68121294 /* DailyAction.swift */; };
+		2F2D9F0D0C8EB85200BEB40A /* ProgressEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = E93C10124EEECEA166A90060 /* ProgressEngine.swift */; };
+		35AF263B545179AF4A2D7BD8 /* CompassCoordinatorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE6F46294EF8ECC76638DA4C /* CompassCoordinatorTests.swift */; };
+		36EC82EE7FBB3978E508B187 /* CompassContracts.swift in Sources */ = {isa = PBXBuildFile; fileRef = 14C8ADC9E3A0ADD91C134C03 /* CompassContracts.swift */; };
+		40311D522451A07640656F25 /* ProgressRingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 85CA7D63C649B7D3A2589513 /* ProgressRingView.swift */; };
+		429DAAE01C149A46C6F7E2C5 /* LocalInsightEngineTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7F5DC372AA372A105CFC80E7 /* LocalInsightEngineTests.swift */; };
+		44A9245140E2B464128C8CBB /* Reflection.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB9FA4FD033A634B8AF34D46 /* Reflection.swift */; };
+		4578E627A914A0729AD23818 /* NotificationDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B6D38F1D900D13DA654C1B9 /* NotificationDelegate.swift */; };
+		49579F8203418B17C67BE9A2 /* CompassContextBuilderTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 787A82622E52B962716437B0 /* CompassContextBuilderTests.swift */; };
+		4B1CCB12F42639D3E28A127A /* CompassResponseValidator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 205E3A7A3D7C78F6B1E02D1D /* CompassResponseValidator.swift */; };
+		4C7988CE90A937670CF01570 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A8B8D25F9D4B887574B17813 /* HomeView.swift */; };
+		4D785E0735E63537CC77EE27 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9CD43E637DEE188040FB68A7 /* SettingsView.swift */; };
+		5166662CF795A337FCB0642E /* Goal.swift in Sources */ = {isa = PBXBuildFile; fileRef = FE4866DF2525DEFB69DBBB4D /* Goal.swift */; };
+		56936186987EB3A58DCA0817 /* HabitCompletion.swift in Sources */ = {isa = PBXBuildFile; fileRef = 97B854C3D17051B45135FEBB /* HabitCompletion.swift */; };
+		582096C38B2D867344DCC56E /* CompassLoopView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 268475C055D30FD5D34A68DA /* CompassLoopView.swift */; };
+		5FFC0A0AAE5760804D563D58 /* CompassContextBuilder.swift in Sources */ = {isa = PBXBuildFile; fileRef = B9A2C5008704EF574D1828A5 /* CompassContextBuilder.swift */; };
+		6054385E9F6D15709C46D174 /* NotificationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A072B2757D4F7BAB29B4180 /* NotificationService.swift */; };
+		67A162AC9C1596355736201C /* GoalDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6C5033C7DCBB3AC596509837 /* GoalDetailView.swift */; };
+		6D8129844A0A9B42C27BEE98 /* CompassExperiment.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEBB9DF8E9A0FBD3EC501B54 /* CompassExperiment.swift */; };
+		6E1211667A4D80869568BDC9 /* CompassEnums.swift in Sources */ = {isa = PBXBuildFile; fileRef = FD334C939964FE6588B5EE94 /* CompassEnums.swift */; };
+		6E3180956FB6B12770A11294 /* CreateEditHabitView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 92B71FBB242CDFC3AF83AF6C /* CreateEditHabitView.swift */; };
+		74BC3558F0DE3FC3D4A7C756 /* NorthPage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 95676C1895040088152CC132 /* NorthPage.swift */; };
+		758AD375D908546AEE42F339 /* LifeCompassApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 336AF3E2741F7680C58E76FD /* LifeCompassApp.swift */; };
+		77EFA59671CFA474A3F149C6 /* DashboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 46D100E843ED475B77081D31 /* DashboardView.swift */; };
+		7AD9CBB4F5D3C8758325920B /* NorthPresentation.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7F165A0B36D42C1E9CDDCAC /* NorthPresentation.swift */; };
+		7B98D0DD47290AF0D66AD2FE /* CompassPersistenceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4159B0FB80CC2B37B6A43976 /* CompassPersistenceTests.swift */; };
+		7F5BF5A1AFB7E287035A97B9 /* HabitCompletionServiceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8CFCDFCBAFB1C45938E99F84 /* HabitCompletionServiceTests.swift */; };
+		825F94FCA051B964DFF281F7 /* CardStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00C6BA820FD5B6C151F2D383 /* CardStyle.swift */; };
+		8311CE4F19CCEF8D59BD6603 /* CategoryCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 846C8A9AE8EA88B66A904B59 /* CategoryCardView.swift */; };
+		8BE7610F14D69AAD2E2E6A24 /* CompassEvidenceView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6C8658F0991152C2658B7F96 /* CompassEvidenceView.swift */; };
+		8BF6730DF8E8DAC10E2E78A9 /* EmptyStateView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1CB830C54FBD1ED730523ABC /* EmptyStateView.swift */; };
+		8BFEC3E48443F5441394AD25 /* DailyCheckInView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 13FF6BA1E8B152AF31A97590 /* DailyCheckInView.swift */; };
+		8C38AF7812AAD1ABEA88EE31 /* CompassLoopEngineTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE8B8531E812656549B3690D /* CompassLoopEngineTests.swift */; };
+		8DCC49638E11AC0E32DC4793 /* ReflectionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2CDFD44C9C2D42B226ADCFE4 /* ReflectionView.swift */; };
+		8F1A519024EE6964A2F913B0 /* HabitsListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5B4451AD893A7360FF4A0568 /* HabitsListView.swift */; };
+		90EEC8ACD74B8262D523B658 /* Habit.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2AE4A7137DDF14644677BF1C /* Habit.swift */; };
+		9B13F8C0EB20EB1D4577CD81 /* AppTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8BB459F323E939ED579E5F1 /* AppTheme.swift */; };
+		9DE38E243E039D83C9A433A3 /* Enums.swift in Sources */ = {isa = PBXBuildFile; fileRef = EF049F4E414357D4606CD47D /* Enums.swift */; };
+		A0158F90918429CFD6B1B960 /* AppColors.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0E755FDC3AC516ABF290826 /* AppColors.swift */; };
+		A0C47AE3182EC78B72FBA315 /* CheckInService.swift in Sources */ = {isa = PBXBuildFile; fileRef = D8EB2D955D9BE29EFF911B82 /* CheckInService.swift */; };
+		ACFA6D74731AF52603773F12 /* GeneratedCompass.swift in Sources */ = {isa = PBXBuildFile; fileRef = A65F154F09EA6C9421C357F2 /* GeneratedCompass.swift */; };
+		B1103400BD332F04E8D1C726 /* GoalsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 703F25BC7C60254D172A9092 /* GoalsView.swift */; };
+		B12730DCEF903A94C8181D29 /* DailyLog.swift in Sources */ = {isa = PBXBuildFile; fileRef = 58FB3E03D31F3D02A8CB1171 /* DailyLog.swift */; };
+		BCB6B4C0D89122D1EBDF23E5 /* CompassAPIClientTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = BE258E23CACDC9225D737C92 /* CompassAPIClientTests.swift */; };
+		C39E8E34D692318F3291F936 /* QuickAddView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AE0D8173B9D17AF3E0520CB2 /* QuickAddView.swift */; };
+		CB3F3A82E48EA432B511FAD4 /* HabitDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AAAEEDC432EA32EC92066879 /* HabitDetailView.swift */; };
+		CE8E42FED745FCDF57771B85 /* NorthControls.swift in Sources */ = {isa = PBXBuildFile; fileRef = F6189F4D506DFAEEE71D3C60 /* NorthControls.swift */; };
+		E18983408B5D314A5A999AF0 /* AIBackendConfigurationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2355F3DC631081BA0A27F829 /* AIBackendConfigurationTests.swift */; };
+		EAE11FE7E1596F1835CF9CAE /* PrimaryButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 161D3989765C987F64EAAAE0 /* PrimaryButton.swift */; };
+		EE1B83AEAA15C2221B9DA3C2 /* GoalCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 424952393F70F2DACAECDA7B /* GoalCardView.swift */; };
+		EFBBBFF437E08AEE12276B4B /* HabitCompletionService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B22A27E3B5E82ADAA8C965A /* HabitCompletionService.swift */; };
+		F057BD793B1B8B0F0C3822D5 /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 54C2B829D64E7EEE96012114 /* OnboardingView.swift */; };
+		F45FD3DCC65C818FAA542034 /* InsightCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 958CF904B0C2129C3070CC57 /* InsightCardView.swift */; };
+		F9B3C85A87904E04025D6F74 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 1B23CA95C1F403027C54642A /* Assets.xcassets */; };
+		FD3847659ED84D15F5B2FC4E /* SampleDataService.swift in Sources */ = {isa = PBXBuildFile; fileRef = E823A283C47D64D54DFD75EA /* SampleDataService.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		65E337A7EBEB043B314B2B73 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 2D9B45C562CBAE4425BC3AA3 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 507908ED36C69A007F3D7FC1;
+			remoteInfo = LifeCompass;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		00C6BA820FD5B6C151F2D383 /* CardStyle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardStyle.swift; sourceTree = "<group>"; };
+		0A072B2757D4F7BAB29B4180 /* NotificationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationService.swift; sourceTree = "<group>"; };
+		1227B57E5017408DB3A423DD /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		13FF6BA1E8B152AF31A97590 /* DailyCheckInView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DailyCheckInView.swift; sourceTree = "<group>"; };
+		14C8ADC9E3A0ADD91C134C03 /* CompassContracts.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CompassContracts.swift; sourceTree = "<group>"; };
+		161D3989765C987F64EAAAE0 /* PrimaryButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrimaryButton.swift; sourceTree = "<group>"; };
+		1B23CA95C1F403027C54642A /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		1B6D38F1D900D13DA654C1B9 /* NotificationDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationDelegate.swift; sourceTree = "<group>"; };
+		1CB830C54FBD1ED730523ABC /* EmptyStateView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EmptyStateView.swift; sourceTree = "<group>"; };
+		205E3A7A3D7C78F6B1E02D1D /* CompassResponseValidator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CompassResponseValidator.swift; sourceTree = "<group>"; };
+		2355F3DC631081BA0A27F829 /* AIBackendConfigurationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AIBackendConfigurationTests.swift; sourceTree = "<group>"; };
+		268475C055D30FD5D34A68DA /* CompassLoopView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CompassLoopView.swift; sourceTree = "<group>"; };
+		2AE4A7137DDF14644677BF1C /* Habit.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Habit.swift; sourceTree = "<group>"; };
+		2CDFD44C9C2D42B226ADCFE4 /* ReflectionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReflectionView.swift; sourceTree = "<group>"; };
+		336AF3E2741F7680C58E76FD /* LifeCompassApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LifeCompassApp.swift; sourceTree = "<group>"; };
+		34723B3079495D281C6A2EE7 /* LifeCompassTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = LifeCompassTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		4159B0FB80CC2B37B6A43976 /* CompassPersistenceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CompassPersistenceTests.swift; sourceTree = "<group>"; };
+		424952393F70F2DACAECDA7B /* GoalCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GoalCardView.swift; sourceTree = "<group>"; };
+		46D100E843ED475B77081D31 /* DashboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardView.swift; sourceTree = "<group>"; };
+		51D74C32BF5DAD24C93E6633 /* DesignTokens.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DesignTokens.swift; sourceTree = "<group>"; };
+		54C2B829D64E7EEE96012114 /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
+		550FC2013435AC8AD79738A3 /* CompassExperimentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CompassExperimentView.swift; sourceTree = "<group>"; };
+		58FB3E03D31F3D02A8CB1171 /* DailyLog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DailyLog.swift; sourceTree = "<group>"; };
+		5B4451AD893A7360FF4A0568 /* HabitsListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HabitsListView.swift; sourceTree = "<group>"; };
+		5CDC6F447F2BF82F0AE3E49F /* LifeCompass.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = LifeCompass.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		5DB9A8FE5DA0428C59824097 /* NorthPresentationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NorthPresentationTests.swift; sourceTree = "<group>"; };
+		697582A0EEAF75DC94239FEF /* ProgressEngineTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProgressEngineTests.swift; sourceTree = "<group>"; };
+		6AE16DB03041812BD30CECED /* CompassResponseValidatorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CompassResponseValidatorTests.swift; sourceTree = "<group>"; };
+		6B22A27E3B5E82ADAA8C965A /* HabitCompletionService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HabitCompletionService.swift; sourceTree = "<group>"; };
+		6C5033C7DCBB3AC596509837 /* GoalDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GoalDetailView.swift; sourceTree = "<group>"; };
+		6C8658F0991152C2658B7F96 /* CompassEvidenceView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CompassEvidenceView.swift; sourceTree = "<group>"; };
+		703F25BC7C60254D172A9092 /* GoalsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GoalsView.swift; sourceTree = "<group>"; };
+		787A82622E52B962716437B0 /* CompassContextBuilderTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CompassContextBuilderTests.swift; sourceTree = "<group>"; };
+		7F5DC372AA372A105CFC80E7 /* LocalInsightEngineTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalInsightEngineTests.swift; sourceTree = "<group>"; };
+		846C8A9AE8EA88B66A904B59 /* CategoryCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CategoryCardView.swift; sourceTree = "<group>"; };
+		8556B56F21947930A90C4B22 /* AIBackendConfiguration.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AIBackendConfiguration.swift; sourceTree = "<group>"; };
+		85CA7D63C649B7D3A2589513 /* ProgressRingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProgressRingView.swift; sourceTree = "<group>"; };
+		8CFCDFCBAFB1C45938E99F84 /* HabitCompletionServiceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HabitCompletionServiceTests.swift; sourceTree = "<group>"; };
+		92B71FBB242CDFC3AF83AF6C /* CreateEditHabitView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CreateEditHabitView.swift; sourceTree = "<group>"; };
+		95676C1895040088152CC132 /* NorthPage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NorthPage.swift; sourceTree = "<group>"; };
+		958CF904B0C2129C3070CC57 /* InsightCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InsightCardView.swift; sourceTree = "<group>"; };
+		97B854C3D17051B45135FEBB /* HabitCompletion.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HabitCompletion.swift; sourceTree = "<group>"; };
+		9BAB4001745D03EF3D8AAA5E /* CompassCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CompassCoordinator.swift; sourceTree = "<group>"; };
+		9CD43E637DEE188040FB68A7 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		A65F154F09EA6C9421C357F2 /* GeneratedCompass.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GeneratedCompass.swift; sourceTree = "<group>"; };
+		A8B8D25F9D4B887574B17813 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
+		AAAEEDC432EA32EC92066879 /* HabitDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HabitDetailView.swift; sourceTree = "<group>"; };
+		AC073F891D1AC2FD68121294 /* DailyAction.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DailyAction.swift; sourceTree = "<group>"; };
+		AE0D8173B9D17AF3E0520CB2 /* QuickAddView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuickAddView.swift; sourceTree = "<group>"; };
+		AE4D953016D164AC9BAB979F /* CompassLearning.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CompassLearning.swift; sourceTree = "<group>"; };
+		B0E755FDC3AC516ABF290826 /* AppColors.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppColors.swift; sourceTree = "<group>"; };
+		B7BADADBABB4D408116F7054 /* LocalInsightEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalInsightEngine.swift; sourceTree = "<group>"; };
+		B7F165A0B36D42C1E9CDDCAC /* NorthPresentation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NorthPresentation.swift; sourceTree = "<group>"; };
+		B9A2C5008704EF574D1828A5 /* CompassContextBuilder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CompassContextBuilder.swift; sourceTree = "<group>"; };
+		BB7A886E8484A9606D8C8AA1 /* CompassAPIClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CompassAPIClient.swift; sourceTree = "<group>"; };
+		BB9FA4FD033A634B8AF34D46 /* Reflection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Reflection.swift; sourceTree = "<group>"; };
+		BE258E23CACDC9225D737C92 /* CompassAPIClientTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CompassAPIClientTests.swift; sourceTree = "<group>"; };
+		BE7E9AD81FD121FA4D5DF546 /* CompassLoopEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CompassLoopEngine.swift; sourceTree = "<group>"; };
+		C8BB459F323E939ED579E5F1 /* AppTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppTheme.swift; sourceTree = "<group>"; };
+		CB56CB0ACB0E29136D560F32 /* CreateGoalView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CreateGoalView.swift; sourceTree = "<group>"; };
+		CC5C4B859E7835FAA5D61CB3 /* CompassExperimentCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CompassExperimentCoordinator.swift; sourceTree = "<group>"; };
+		CE8B8531E812656549B3690D /* CompassLoopEngineTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CompassLoopEngineTests.swift; sourceTree = "<group>"; };
+		D8EB2D955D9BE29EFF911B82 /* CheckInService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CheckInService.swift; sourceTree = "<group>"; };
+		DEBB9DF8E9A0FBD3EC501B54 /* CompassExperiment.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CompassExperiment.swift; sourceTree = "<group>"; };
+		E823A283C47D64D54DFD75EA /* SampleDataService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SampleDataService.swift; sourceTree = "<group>"; };
+		E93C10124EEECEA166A90060 /* ProgressEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProgressEngine.swift; sourceTree = "<group>"; };
+		EE6F46294EF8ECC76638DA4C /* CompassCoordinatorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CompassCoordinatorTests.swift; sourceTree = "<group>"; };
+		EF049F4E414357D4606CD47D /* Enums.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Enums.swift; sourceTree = "<group>"; };
+		F6189F4D506DFAEEE71D3C60 /* NorthControls.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NorthControls.swift; sourceTree = "<group>"; };
+		FD334C939964FE6588B5EE94 /* CompassEnums.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CompassEnums.swift; sourceTree = "<group>"; };
+		FE4866DF2525DEFB69DBBB4D /* Goal.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Goal.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		010A01C92F51CCA71393C071 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				5CDC6F447F2BF82F0AE3E49F /* LifeCompass.app */,
+				34723B3079495D281C6A2EE7 /* LifeCompassTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		0F5620E52634A89BEBB5B0CD /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				FD334C939964FE6588B5EE94 /* CompassEnums.swift */,
+				DEBB9DF8E9A0FBD3EC501B54 /* CompassExperiment.swift */,
+				AE4D953016D164AC9BAB979F /* CompassLearning.swift */,
+				AC073F891D1AC2FD68121294 /* DailyAction.swift */,
+				58FB3E03D31F3D02A8CB1171 /* DailyLog.swift */,
+				EF049F4E414357D4606CD47D /* Enums.swift */,
+				A65F154F09EA6C9421C357F2 /* GeneratedCompass.swift */,
+				FE4866DF2525DEFB69DBBB4D /* Goal.swift */,
+				2AE4A7137DDF14644677BF1C /* Habit.swift */,
+				97B854C3D17051B45135FEBB /* HabitCompletion.swift */,
+				BB9FA4FD033A634B8AF34D46 /* Reflection.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		2E10E697EF6E0360ADC9CB03 /* Components */ = {
+			isa = PBXGroup;
+			children = (
+				00C6BA820FD5B6C151F2D383 /* CardStyle.swift */,
+				846C8A9AE8EA88B66A904B59 /* CategoryCardView.swift */,
+				51D74C32BF5DAD24C93E6633 /* DesignTokens.swift */,
+				1CB830C54FBD1ED730523ABC /* EmptyStateView.swift */,
+				424952393F70F2DACAECDA7B /* GoalCardView.swift */,
+				958CF904B0C2129C3070CC57 /* InsightCardView.swift */,
+				F6189F4D506DFAEEE71D3C60 /* NorthControls.swift */,
+				95676C1895040088152CC132 /* NorthPage.swift */,
+				161D3989765C987F64EAAAE0 /* PrimaryButton.swift */,
+				85CA7D63C649B7D3A2589513 /* ProgressRingView.swift */,
+			);
+			path = Components;
+			sourceTree = "<group>";
+		};
+		37FABE55422796570F0AB5BE /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				1B23CA95C1F403027C54642A /* Assets.xcassets */,
+				1227B57E5017408DB3A423DD /* Info.plist */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		3828DDA8241D4FD96F7F297A /* Dashboard */ = {
+			isa = PBXGroup;
+			children = (
+				46D100E843ED475B77081D31 /* DashboardView.swift */,
+			);
+			path = Dashboard;
+			sourceTree = "<group>";
+		};
+		56064CA37B732EE6352CF873 /* Theme */ = {
+			isa = PBXGroup;
+			children = (
+				B0E755FDC3AC516ABF290826 /* AppColors.swift */,
+				C8BB459F323E939ED579E5F1 /* AppTheme.swift */,
+			);
+			path = Theme;
+			sourceTree = "<group>";
+		};
+		5DAA07EAB29ADF9551D50342 /* LifeCompass */ = {
+			isa = PBXGroup;
+			children = (
+				E3B595B380F7C7A278362055 /* App */,
+				2E10E697EF6E0360ADC9CB03 /* Components */,
+				E838E2062B724FE4C7A6CD9F /* Features */,
+				0F5620E52634A89BEBB5B0CD /* Models */,
+				37FABE55422796570F0AB5BE /* Resources */,
+				AB002B57B7BA1CF18AA5C102 /* Services */,
+				56064CA37B732EE6352CF873 /* Theme */,
+			);
+			path = LifeCompass;
+			sourceTree = "<group>";
+		};
+		5F4B28F5ACD1E3C5662F68D6 /* Home */ = {
+			isa = PBXGroup;
+			children = (
+				A8B8D25F9D4B887574B17813 /* HomeView.swift */,
+			);
+			path = Home;
+			sourceTree = "<group>";
+		};
+		6BE54F103612B8E4BF9A40C0 /* Reflection */ = {
+			isa = PBXGroup;
+			children = (
+				2CDFD44C9C2D42B226ADCFE4 /* ReflectionView.swift */,
+			);
+			path = Reflection;
+			sourceTree = "<group>";
+		};
+		7E4F971F1234256D28F7EF2B /* CheckIn */ = {
+			isa = PBXGroup;
+			children = (
+				13FF6BA1E8B152AF31A97590 /* DailyCheckInView.swift */,
+			);
+			path = CheckIn;
+			sourceTree = "<group>";
+		};
+		94DE0A4298A01657ECF131E5 /* QuickAdd */ = {
+			isa = PBXGroup;
+			children = (
+				AE0D8173B9D17AF3E0520CB2 /* QuickAddView.swift */,
+			);
+			path = QuickAdd;
+			sourceTree = "<group>";
+		};
+		9624B3493FD8CFB76A7014EA /* Onboarding */ = {
+			isa = PBXGroup;
+			children = (
+				54C2B829D64E7EEE96012114 /* OnboardingView.swift */,
+			);
+			path = Onboarding;
+			sourceTree = "<group>";
+		};
+		A126383472726F6A3A863128 /* GoalDetail */ = {
+			isa = PBXGroup;
+			children = (
+				6C5033C7DCBB3AC596509837 /* GoalDetailView.swift */,
+			);
+			path = GoalDetail;
+			sourceTree = "<group>";
+		};
+		A70AF75678263D6E3779F58F /* CreateGoal */ = {
+			isa = PBXGroup;
+			children = (
+				CB56CB0ACB0E29136D560F32 /* CreateGoalView.swift */,
+			);
+			path = CreateGoal;
+			sourceTree = "<group>";
+		};
+		AA9D51111A37B4B9CC169FAB = {
+			isa = PBXGroup;
+			children = (
+				5DAA07EAB29ADF9551D50342 /* LifeCompass */,
+				FA9F560879032B68D8EF4230 /* LifeCompassTests */,
+				010A01C92F51CCA71393C071 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		AB002B57B7BA1CF18AA5C102 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				8556B56F21947930A90C4B22 /* AIBackendConfiguration.swift */,
+				D8EB2D955D9BE29EFF911B82 /* CheckInService.swift */,
+				BB7A886E8484A9606D8C8AA1 /* CompassAPIClient.swift */,
+				B9A2C5008704EF574D1828A5 /* CompassContextBuilder.swift */,
+				14C8ADC9E3A0ADD91C134C03 /* CompassContracts.swift */,
+				9BAB4001745D03EF3D8AAA5E /* CompassCoordinator.swift */,
+				CC5C4B859E7835FAA5D61CB3 /* CompassExperimentCoordinator.swift */,
+				BE7E9AD81FD121FA4D5DF546 /* CompassLoopEngine.swift */,
+				205E3A7A3D7C78F6B1E02D1D /* CompassResponseValidator.swift */,
+				6B22A27E3B5E82ADAA8C965A /* HabitCompletionService.swift */,
+				B7BADADBABB4D408116F7054 /* LocalInsightEngine.swift */,
+				B7F165A0B36D42C1E9CDDCAC /* NorthPresentation.swift */,
+				1B6D38F1D900D13DA654C1B9 /* NotificationDelegate.swift */,
+				0A072B2757D4F7BAB29B4180 /* NotificationService.swift */,
+				E93C10124EEECEA166A90060 /* ProgressEngine.swift */,
+				E823A283C47D64D54DFD75EA /* SampleDataService.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		AFB783E29F4BA29B16E1C48E /* Compass */ = {
+			isa = PBXGroup;
+			children = (
+				6C8658F0991152C2658B7F96 /* CompassEvidenceView.swift */,
+				550FC2013435AC8AD79738A3 /* CompassExperimentView.swift */,
+				268475C055D30FD5D34A68DA /* CompassLoopView.swift */,
+			);
+			path = Compass;
+			sourceTree = "<group>";
+		};
+		D61B3E4B1489EA27EFFA1511 /* Settings */ = {
+			isa = PBXGroup;
+			children = (
+				9CD43E637DEE188040FB68A7 /* SettingsView.swift */,
+			);
+			path = Settings;
+			sourceTree = "<group>";
+		};
+		E3B595B380F7C7A278362055 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				336AF3E2741F7680C58E76FD /* LifeCompassApp.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		E838E2062B724FE4C7A6CD9F /* Features */ = {
+			isa = PBXGroup;
+			children = (
+				7E4F971F1234256D28F7EF2B /* CheckIn */,
+				AFB783E29F4BA29B16E1C48E /* Compass */,
+				A70AF75678263D6E3779F58F /* CreateGoal */,
+				3828DDA8241D4FD96F7F297A /* Dashboard */,
+				A126383472726F6A3A863128 /* GoalDetail */,
+				FF98E2BDC409A2BB8C818932 /* Goals */,
+				F5436C586FB33BAFBB691003 /* Habits */,
+				5F4B28F5ACD1E3C5662F68D6 /* Home */,
+				9624B3493FD8CFB76A7014EA /* Onboarding */,
+				94DE0A4298A01657ECF131E5 /* QuickAdd */,
+				6BE54F103612B8E4BF9A40C0 /* Reflection */,
+				D61B3E4B1489EA27EFFA1511 /* Settings */,
+			);
+			path = Features;
+			sourceTree = "<group>";
+		};
+		F5436C586FB33BAFBB691003 /* Habits */ = {
+			isa = PBXGroup;
+			children = (
+				92B71FBB242CDFC3AF83AF6C /* CreateEditHabitView.swift */,
+				AAAEEDC432EA32EC92066879 /* HabitDetailView.swift */,
+				5B4451AD893A7360FF4A0568 /* HabitsListView.swift */,
+			);
+			path = Habits;
+			sourceTree = "<group>";
+		};
+		FA9F560879032B68D8EF4230 /* LifeCompassTests */ = {
+			isa = PBXGroup;
+			children = (
+				2355F3DC631081BA0A27F829 /* AIBackendConfigurationTests.swift */,
+				BE258E23CACDC9225D737C92 /* CompassAPIClientTests.swift */,
+				787A82622E52B962716437B0 /* CompassContextBuilderTests.swift */,
+				EE6F46294EF8ECC76638DA4C /* CompassCoordinatorTests.swift */,
+				CE8B8531E812656549B3690D /* CompassLoopEngineTests.swift */,
+				4159B0FB80CC2B37B6A43976 /* CompassPersistenceTests.swift */,
+				6AE16DB03041812BD30CECED /* CompassResponseValidatorTests.swift */,
+				8CFCDFCBAFB1C45938E99F84 /* HabitCompletionServiceTests.swift */,
+				7F5DC372AA372A105CFC80E7 /* LocalInsightEngineTests.swift */,
+				5DB9A8FE5DA0428C59824097 /* NorthPresentationTests.swift */,
+				697582A0EEAF75DC94239FEF /* ProgressEngineTests.swift */,
+			);
+			path = LifeCompassTests;
+			sourceTree = "<group>";
+		};
+		FF98E2BDC409A2BB8C818932 /* Goals */ = {
+			isa = PBXGroup;
+			children = (
+				703F25BC7C60254D172A9092 /* GoalsView.swift */,
+			);
+			path = Goals;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		507908ED36C69A007F3D7FC1 /* LifeCompass */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 04B7DD2B06FC764531017985 /* Build configuration list for PBXNativeTarget "LifeCompass" */;
+			buildPhases = (
+				B6080300A1BE57EB9E38B396 /* Sources */,
+				BCE284AFF3BC00AC8B6E3BD5 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = LifeCompass;
+			packageProductDependencies = (
+			);
+			productName = LifeCompass;
+			productReference = 5CDC6F447F2BF82F0AE3E49F /* LifeCompass.app */;
+			productType = "com.apple.product-type.application";
+		};
+		CB044C55337AB94F49A5C64C /* LifeCompassTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 058559E4B71D269A35CDCF33 /* Build configuration list for PBXNativeTarget "LifeCompassTests" */;
+			buildPhases = (
+				5B1DB633E5FAE56B658B4AFF /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				0CE5323DD2989291AE957EE5 /* PBXTargetDependency */,
+			);
+			name = LifeCompassTests;
+			packageProductDependencies = (
+			);
+			productName = LifeCompassTests;
+			productReference = 34723B3079495D281C6A2EE7 /* LifeCompassTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		2D9B45C562CBAE4425BC3AA3 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					507908ED36C69A007F3D7FC1 = {
+						DevelopmentTeam = 8Z3H6QBCHK;
+					};
+					CB044C55337AB94F49A5C64C = {
+						DevelopmentTeam = 8Z3H6QBCHK;
+					};
+				};
+			};
+			buildConfigurationList = D13437C2E85ACE87706BB4D5 /* Build configuration list for PBXProject "LifeCompass" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = AA9D51111A37B4B9CC169FAB;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 010A01C92F51CCA71393C071 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				507908ED36C69A007F3D7FC1 /* LifeCompass */,
+				CB044C55337AB94F49A5C64C /* LifeCompassTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		BCE284AFF3BC00AC8B6E3BD5 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F9B3C85A87904E04025D6F74 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		5B1DB633E5FAE56B658B4AFF /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E18983408B5D314A5A999AF0 /* AIBackendConfigurationTests.swift in Sources */,
+				BCB6B4C0D89122D1EBDF23E5 /* CompassAPIClientTests.swift in Sources */,
+				49579F8203418B17C67BE9A2 /* CompassContextBuilderTests.swift in Sources */,
+				35AF263B545179AF4A2D7BD8 /* CompassCoordinatorTests.swift in Sources */,
+				8C38AF7812AAD1ABEA88EE31 /* CompassLoopEngineTests.swift in Sources */,
+				7B98D0DD47290AF0D66AD2FE /* CompassPersistenceTests.swift in Sources */,
+				1EE6901925F6108EAA2F3417 /* CompassResponseValidatorTests.swift in Sources */,
+				7F5BF5A1AFB7E287035A97B9 /* HabitCompletionServiceTests.swift in Sources */,
+				429DAAE01C149A46C6F7E2C5 /* LocalInsightEngineTests.swift in Sources */,
+				2B385061D8BFC5FB75D57A7C /* NorthPresentationTests.swift in Sources */,
+				1B3C6FF7C37779ADC2A7C499 /* ProgressEngineTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B6080300A1BE57EB9E38B396 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				026DFF10CC05869635048FE0 /* AIBackendConfiguration.swift in Sources */,
+				A0158F90918429CFD6B1B960 /* AppColors.swift in Sources */,
+				9B13F8C0EB20EB1D4577CD81 /* AppTheme.swift in Sources */,
+				825F94FCA051B964DFF281F7 /* CardStyle.swift in Sources */,
+				8311CE4F19CCEF8D59BD6603 /* CategoryCardView.swift in Sources */,
+				A0C47AE3182EC78B72FBA315 /* CheckInService.swift in Sources */,
+				0649A2B85B3E80C4C8DB042F /* CompassAPIClient.swift in Sources */,
+				5FFC0A0AAE5760804D563D58 /* CompassContextBuilder.swift in Sources */,
+				36EC82EE7FBB3978E508B187 /* CompassContracts.swift in Sources */,
+				270A2352EA1F673EEC4BBB79 /* CompassCoordinator.swift in Sources */,
+				6E1211667A4D80869568BDC9 /* CompassEnums.swift in Sources */,
+				8BE7610F14D69AAD2E2E6A24 /* CompassEvidenceView.swift in Sources */,
+				6D8129844A0A9B42C27BEE98 /* CompassExperiment.swift in Sources */,
+				2C02CA300A704F161DD81E36 /* CompassExperimentCoordinator.swift in Sources */,
+				002534FE84411D953A21E947 /* CompassExperimentView.swift in Sources */,
+				06020A2197271620246D9EA3 /* CompassLearning.swift in Sources */,
+				241126D688268567176AFA23 /* CompassLoopEngine.swift in Sources */,
+				582096C38B2D867344DCC56E /* CompassLoopView.swift in Sources */,
+				4B1CCB12F42639D3E28A127A /* CompassResponseValidator.swift in Sources */,
+				6E3180956FB6B12770A11294 /* CreateEditHabitView.swift in Sources */,
+				1BCB507775EA99E65D5A742C /* CreateGoalView.swift in Sources */,
+				2D336715ABE6CED5770B17FF /* DailyAction.swift in Sources */,
+				8BFEC3E48443F5441394AD25 /* DailyCheckInView.swift in Sources */,
+				B12730DCEF903A94C8181D29 /* DailyLog.swift in Sources */,
+				77EFA59671CFA474A3F149C6 /* DashboardView.swift in Sources */,
+				1E72DA3A2E119DF33A5F8C6C /* DesignTokens.swift in Sources */,
+				8BF6730DF8E8DAC10E2E78A9 /* EmptyStateView.swift in Sources */,
+				9DE38E243E039D83C9A433A3 /* Enums.swift in Sources */,
+				ACFA6D74731AF52603773F12 /* GeneratedCompass.swift in Sources */,
+				5166662CF795A337FCB0642E /* Goal.swift in Sources */,
+				EE1B83AEAA15C2221B9DA3C2 /* GoalCardView.swift in Sources */,
+				67A162AC9C1596355736201C /* GoalDetailView.swift in Sources */,
+				B1103400BD332F04E8D1C726 /* GoalsView.swift in Sources */,
+				90EEC8ACD74B8262D523B658 /* Habit.swift in Sources */,
+				56936186987EB3A58DCA0817 /* HabitCompletion.swift in Sources */,
+				EFBBBFF437E08AEE12276B4B /* HabitCompletionService.swift in Sources */,
+				CB3F3A82E48EA432B511FAD4 /* HabitDetailView.swift in Sources */,
+				8F1A519024EE6964A2F913B0 /* HabitsListView.swift in Sources */,
+				4C7988CE90A937670CF01570 /* HomeView.swift in Sources */,
+				F45FD3DCC65C818FAA542034 /* InsightCardView.swift in Sources */,
+				758AD375D908546AEE42F339 /* LifeCompassApp.swift in Sources */,
+				0B57AB76B5519A5746AF0638 /* LocalInsightEngine.swift in Sources */,
+				CE8E42FED745FCDF57771B85 /* NorthControls.swift in Sources */,
+				74BC3558F0DE3FC3D4A7C756 /* NorthPage.swift in Sources */,
+				7AD9CBB4F5D3C8758325920B /* NorthPresentation.swift in Sources */,
+				4578E627A914A0729AD23818 /* NotificationDelegate.swift in Sources */,
+				6054385E9F6D15709C46D174 /* NotificationService.swift in Sources */,
+				F057BD793B1B8B0F0C3822D5 /* OnboardingView.swift in Sources */,
+				EAE11FE7E1596F1835CF9CAE /* PrimaryButton.swift in Sources */,
+				2F2D9F0D0C8EB85200BEB40A /* ProgressEngine.swift in Sources */,
+				40311D522451A07640656F25 /* ProgressRingView.swift in Sources */,
+				C39E8E34D692318F3291F936 /* QuickAddView.swift in Sources */,
+				44A9245140E2B464128C8CBB /* Reflection.swift in Sources */,
+				8DCC49638E11AC0E32DC4793 /* ReflectionView.swift in Sources */,
+				FD3847659ED84D15F5B2FC4E /* SampleDataService.swift in Sources */,
+				4D785E0735E63537CC77EE27 /* SettingsView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		0CE5323DD2989291AE957EE5 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 507908ED36C69A007F3D7FC1 /* LifeCompass */;
+			targetProxy = 65E337A7EBEB043B314B2B73 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		08DDFEFAD93AD1525CFF7C83 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.biswajitbastia.LifeCompassTests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/LifeCompass.app/LifeCompass";
+			};
+			name = Release;
+		};
+		50D237BE79AB23D3E524C240 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				AI_BACKEND_BASE_URL = "";
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = 8Z3H6QBCHK;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.9;
+			};
+			name = Debug;
+		};
+		7AF46BCFB87E977BC7F3362F /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.biswajitbastia.LifeCompassTests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/LifeCompass.app/LifeCompass";
+			};
+			name = Debug;
+		};
+		A4C63D2637F30C7D82E426C6 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = LifeCompass/Resources/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.biswajitbastia.LifeCompass;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		C3C89B73DA3C75F517A2B131 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = LifeCompass/Resources/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.biswajitbastia.LifeCompass;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		F2435874C98A54955B3AD27C /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				AI_BACKEND_BASE_URL = "";
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = 8Z3H6QBCHK;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.9;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		04B7DD2B06FC764531017985 /* Build configuration list for PBXNativeTarget "LifeCompass" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A4C63D2637F30C7D82E426C6 /* Debug */,
+				C3C89B73DA3C75F517A2B131 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		058559E4B71D269A35CDCF33 /* Build configuration list for PBXNativeTarget "LifeCompassTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				7AF46BCFB87E977BC7F3362F /* Debug */,
+				08DDFEFAD93AD1525CFF7C83 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		D13437C2E85ACE87706BB4D5 /* Build configuration list for PBXProject "LifeCompass" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				50D237BE79AB23D3E524C240 /* Debug */,
+				F2435874C98A54955B3AD27C /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 2D9B45C562CBAE4425BC3AA3 /* Project object */;
+}

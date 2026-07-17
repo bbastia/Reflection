@@ -1,0 +1,29 @@
+.DS_Store
+
+# Xcode user and build state
+DerivedData/
+build/
+*.xcuserstate
+xcuserdata/
+*.xccheckout
+*.xcscmblueprint
+
+# Local credentials and environment
+Config/OpenAISecrets.xcconfig
+.env
+.env.*
+!.env.example
+
+# Backend tooling
+node_modules/
+.vercel/
+coverage/
+
+# Local research/runtime artifacts
+**/__pycache__/
+*.pyc
+
+# Agent workspaces and scratch state
+.worktrees/
+.superpowers/
+.planning/

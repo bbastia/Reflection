@@ -1,0 +1,818 @@
+{
+  "research_question": "Which competitive whitespace can LifeCompass occupy during OpenAI Build Week 2026, and which product concept is most likely to be novel, useful, visually demonstrable, feasible in five days, and structurally stronger than a generic AI chat layered onto a journal?",
+  "executive_summary": {
+    "conclusion": "Build Compass Loop: a closed-loop, evidence-cited one-week experiment engine. LifeCompass should convert a user's structured behavior data and weekly reflection into one testable friction hypothesis, one user-approved if-then commitment that becomes a real habit or action with a reminder, and one scheduled follow-up that measures the result and keeps, revises, or rejects the hypothesis.",
+    "market_read": [
+      "The reviewed AI journals compete on personalized prompts, conversational reflection, emotion or theme analysis, summaries, memory, personas, and journal search. Rosebud and Mindsera are especially broad, while Day One adds AI to a trusted archival journal.",
+      "The reviewed habit and self-care apps compete on checklists, reminders, routines, streaks, rewards, analytics, integrations, guided programs, and mascots. Habitify is strong in tracking and automation, Fabulous in guided journeys, and Finch in emotional engagement.",
+      "ChatGPT now has memory, projects, connected apps, and scheduled tasks, so a product whose main promise is 'an AI that knows you, chats about your week, and reminds you' is not sufficiently differentiated.",
+      "The defensible gap is the transaction between insight and verified behavior change: cited evidence, explicit uncertainty, user approval, in-product execution, and outcome follow-up in one visible loop."
+    ],
+    "winning_wedge": "Do not sell better advice. Sell a trustworthy process for learning what actually helps this person follow through.",
+    "why_now": "GPT-5.6 supports long-context reasoning, structured outputs, and function calling, while the existing LifeCompass code already contains goals, goal hierarchy, habits, completions, daily actions, daily logs, reflections, notifications, progress calculations, charts, and an OpenAI service. The concept is therefore an integration and product-logic challenge rather than a new platform.",
+    "recommended_demo": "Show seven messy days becoming one evidence-backed decision, then jump to a seeded follow-up week and show the experiment verdict. The transformation is understandable without reading a chat transcript."
+  },
+  "target_user": {
+    "primary_segment": "Reflective but inconsistent adults, especially knowledge workers, students, and independent builders aged roughly 20 to 45, who already set goals or track some habits but struggle to convert weekly self-awareness into a small action they will remember and evaluate.",
+    "context": [
+      "They have several life areas competing for attention, such as health, work, learning, money, and relationships.",
+      "They can provide lightweight daily signals such as sleep, mood, stress, habit completion, or a short note, and can complete a two-to-five-minute weekly review.",
+      "They are not asking for another blank diary, motivational feed, or unlimited coaching conversation; they want clarity about what to change next."
+    ],
+    "core_needs": [
+      "Reduce the cognitive work of reviewing fragmented logs and reflections.",
+      "See exactly why the AI made a suggestion and correct it when it is wrong.",
+      "Turn insight into one feasible commitment, not a long improvement plan.",
+      "Recover from misses without streak shame.",
+      "Learn over time which strategies work for them rather than receiving the same generic advice repeatedly."
+    ],
+    "exclusions": [
+      "People seeking diagnosis, crisis support, psychotherapy, or medical treatment.",
+      "Users who want only a private archival journal with no analysis.",
+      "Clinical quantified-self use cases that require validated medical devices or causal health claims.",
+      "Teams, families, social accountability groups, and therapist dashboards in the five-day scope."
+    ]
+  },
+  "problem_severity_and_frequency": {
+    "frequency": "The problem occurs at least weekly for the target user and often daily: signals are captured, habits are checked, and reflections are written, but the next action is either not created, forgotten, too broad, or never reviewed.",
+    "severity": [
+      "The cost is cumulative rather than catastrophic: repeated planning without learning produces abandoned trackers, duplicated tools, low trust in insights, and a feeling of personal failure.",
+      "A systematic review of mHealth engagement reports that high data-entry burden, low interest, and cost are common reasons for discontinuation; a separate meta-analysis of app-based chronic-disease interventions estimated pooled dropout at 43%. These populations are not identical to LifeCompass users, but they demonstrate that sustained engagement is a major product risk.",
+      "A scoping review of self-management goal setting identified five phases: preparation, goal formulation, action planning, coping planning, and follow-up. Most reviewed interventions did not include all phases, supporting the strategic importance of closing the loop rather than stopping at reflection or goal setting.",
+      "Meta-analytic evidence indicates that implementation intentions, especially contingent if-then plans, improve goal attainment. This supports converting a reflection into a cue-linked action instead of another motivational paragraph.",
+      "An eight-week exploratory MindScape study with 20 college students found that users valued prompts grounded in behavioral context and reported improvements across several wellbeing measures. The sample was small and non-randomized, but it supports context-aware reflection over generic prompting.",
+      "A 2026 CHI in-the-wild study with 20 participants found that structured reflection-to-action scaffolding produced more if-then plans and more enacted plans than free-form reflection. It is early evidence, not proof of broad efficacy, but it closely matches the proposed product mechanism."
+    ],
+    "product_implication": "LifeCompass should minimize new data entry, reuse existing signals, create only one commitment per loop, and make follow-up rewarding enough that the user sees the value of tracking."
+  },
+  "evidence_base": {
+    "competitive_evidence": [
+      "Rosebud publicly offers guided reflection, long-term memory, weekly reports, goals or suggested steps, Ask Rosebud, and links back to related entries. It also explicitly documents that it cannot perform actions outside journal entries and can be inaccurate about dates and time. This is direct evidence for a journal-to-execution wedge.",
+      "Mindsera publicly offers text, voice, and scanned-journal input; emotional analysis; recurring-topic analysis; chat with the journal; summaries; frameworks; suggestions; and a habit tracker. This makes generic AI analysis, memory, and prompts a crowded position.",
+      "Reflectly and Stoic combine mood tracking, prompts, trends, reminders, and personalized insights. Day One now offers Daily Chat, Go Deeper, entry highlights, titles, multi-entry summaries, and optional on-device processing for some AI features. AI-assisted reflection is becoming a feature of the category rather than a standalone moat.",
+      "Finch uses a self-care pet, daily goals, quests, rewards, friends, adventures, and forgiving streak mechanics to make action emotionally engaging. Fabulous uses routines, multi-week journeys, challenges, audio coaching, circles, and guided activities. Engagement design is also crowded.",
+      "Habitify provides cross-platform tracking, quantified goals, completion analytics, Health integrations, habit-stacking and location reminders, and automation. Raw tracking, charts, and reminders alone are not distinctive.",
+      "ChatGPT projects preserve context across chats and files, memory personalizes future conversations, and scheduled tasks can send recurring reminders. However, ChatGPT memory does not guarantee every detail, and scheduled tasks have context and active-task limitations. A dedicated app can own typed records, deterministic metrics, low-friction logging, and a purpose-built follow-up state machine."
+    ],
+    "mechanism_evidence": [
+      "Implementation intentions specify when, where, and how a goal-directed action will occur. Meta-analyses report positive effects on goal attainment, with stronger effects for contingent if-then formats and motivated users.",
+      "Goal-setting research separates reflection, action planning, coping planning, and follow-up. Compass Loop deliberately implements all of these stages in a compact weekly workflow.",
+      "Contextual AI journaling research suggests that prompts grounded in behavioral signals can feel more relevant than generic prompts.",
+      "Reflection-to-action HCI research suggests that counterfactual alternatives and if-then planning can increase plan formation and enactment relative to unstructured reflection."
+    ],
+    "counter_evidence_and_limits": [
+      "The strongest product evidence is vendor documentation, which describes intended capabilities but not comparative effectiveness or retention.",
+      "The two closest AI-journaling studies have small samples of 20 participants and short study windows, so they cannot establish durable behavior change or broad generalizability.",
+      "Before-and-after personal data can reveal association but usually cannot establish causality. LifeCompass must call outputs hypotheses or experiments, not discoveries or diagnoses.",
+      "A closed loop can become burdensome if it requires too much confirmation, too many experiments, or excessive notifications. One loop and one commitment per week is a deliberate constraint.",
+      "Users may value emotional validation more than optimization during difficult weeks. The system needs a 'reflect only' path and must never force an experiment."
+    ]
+  },
+  "source_quality": {
+    "assessment": [
+      "Official product pages, help centers, App Store listings, and privacy policies are primary sources for current feature and policy claims. They are recent and directly attributable, but they are marketing or self-reported materials rather than independent evaluations.",
+      "App Store reviews are direct user reports and useful for discovering failure modes such as lost voice entries or subscription friction, but individual reviews are anecdotal and should not be treated as prevalence estimates.",
+      "The PLOS One scoping review and implementation-intention meta-analyses provide stronger mechanism evidence, although much of the underlying research concerns health or laboratory contexts rather than a consumer personal-growth app.",
+      "The MindScape and 2026 reflection-to-action studies are highly relevant prototypes but have small samples and short durations. Their findings should guide design hypotheses, not efficacy claims.",
+      "The 2026 privacy measurement paper analyzes actual Android app behavior and policy alignment, which is stronger than policy text alone, but it is a preprint and its 25-app sample does not represent every journaling or self-care app.",
+      "The competitive snapshot was checked on 2026-07-16. [uncertain] Product capabilities and pricing change quickly, and absence from reviewed public documentation is not proof that a feature does not exist."
+    ],
+    "conflicts": "Vendor sources have a commercial incentive to emphasize benefits and privacy. Academic prototypes may have novelty and publication incentives, and small exploratory studies can overestimate effects.",
+    "confidence": "High confidence in the saturation of prompts, summaries, mood tracking, streaks, reminders, and conversational reflection; moderate confidence that a provenance-plus-execution-plus-follow-up loop is under-served; low confidence in any claim that no competitor has an internal or newly released version of the same concept."
+  },
+  "current_solutions": [
+    {
+      "product": "Rosebud",
+      "category": "AI journal and personal-growth companion",
+      "core_pattern": "Guided daily reflection, follow-up questions, long-term memory, entry summaries, auto-tags, weekly reports, goal suggestions, Ask Rosebud, and links to relevant entries.",
+      "strength": "Deep personalization and a broad reflection product surface.",
+      "gap_or_lesson": "Its own help center says it cannot perform actions outside journal entries and has weak time/date accuracy. LifeCompass should not compete on chat depth; it should execute a user-approved commitment and measure it."
+    },
+    {
+      "product": "Mindsera",
+      "category": "AI journal for mental fitness",
+      "core_pattern": "Text, voice, and scanned input; emotional analysis; conversational mode; recurring topics; journal chat; summaries; frameworks; suggestions; and habit tracking.",
+      "strength": "Rich cognitive frameworks and analysis modes with explicit privacy positioning.",
+      "gap_or_lesson": "The breadth makes 'AI analyzes your journal and spots patterns' a saturated pitch. LifeCompass needs a narrower outcome and visible state transition."
+    },
+    {
+      "product": "Reflectly",
+      "category": "Mood journal",
+      "core_pattern": "Mood capture, AI or smart prompts, motivation, correlations, graphs, reminders, and streak-oriented engagement.",
+      "strength": "Low-friction emotional check-in and approachable visualization.",
+      "gap_or_lesson": "Mood trends are useful but easily become passive observation. LifeCompass should connect evidence to a reversible commitment and later verdict."
+    },
+    {
+      "product": "Stoic",
+      "category": "Guided reflection and mental wellbeing",
+      "core_pattern": "Morning and evening reflection, daily prompts, guided journals, mood factors, personalized insights, history, meditations, breathing, streaks, badges, reminders, and writing goals.",
+      "strength": "A complete guided-wellbeing ritual with strong content.",
+      "gap_or_lesson": "Content libraries, daily wisdom, and journaling streaks are mature patterns. Avoid competing with more content."
+    },
+    {
+      "product": "Day One",
+      "category": "Private archival journal",
+      "core_pattern": "High-quality journal capture, sync, end-to-end encryption, and newer AI features including Daily Chat, Go Deeper, highlights, title suggestions, image generation, and multi-entry summaries.",
+      "strength": "Trust, archival depth, cross-device history, and mature privacy controls.",
+      "gap_or_lesson": "Day One is difficult to beat as a general journal. LifeCompass should treat narrative as one evidence source inside a behavior-change system, not build another archive."
+    },
+    {
+      "product": "Finch",
+      "category": "Gamified self-care companion",
+      "core_pattern": "Daily self-care goals energize a pet; adventures, quests, seasonal rewards, friends, reflections, wellness exercises, widgets, and forgiving streak repairs sustain engagement.",
+      "strength": "Makes small self-care actions emotionally rewarding and non-clinical.",
+      "gap_or_lesson": "The mascot is the motivational engine. LifeCompass should use calm evidence and progress as its emotional reward rather than imitate character gamification."
+    },
+    {
+      "product": "Fabulous",
+      "category": "Habit coaching and guided journeys",
+      "core_pattern": "Morning, afternoon, and evening routines; three-to-twelve-week journeys; shorter challenges; motivational audio; circles; and guided activities.",
+      "strength": "Clear sequencing and behavior-change content.",
+      "gap_or_lesson": "Guided programs are largely program-led. LifeCompass can be user-evidence-led and adapt the next experiment to observed friction."
+    },
+    {
+      "product": "Habitify",
+      "category": "Data-driven habit tracker",
+      "core_pattern": "Quantified habit goals, trends, completion rates, multi-platform sync, Health integrations, location reminders, habit stacking, calendars, and automation.",
+      "strength": "Strong execution, tracking, and integrations.",
+      "gap_or_lesson": "It covers the action side well. LifeCompass can differentiate by translating subjective reflection plus objective records into a hypothesis and then returning the measured result to the reflection."
+    },
+    {
+      "product": "ChatGPT",
+      "category": "General-purpose AI assistant",
+      "core_pattern": "Broad reasoning and conversation with memory, projects, files, connected apps, and scheduled or monitoring tasks.",
+      "strength": "Unmatched breadth, flexible reasoning, and rapidly expanding tool use.",
+      "gap_or_lesson": "A motivated user can approximate many coaching workflows manually. LifeCompass must remove prompting and data-organization work through a dedicated event model, validated evidence links, purpose-built UI, deterministic progress calculations, and a persistent experiment lifecycle."
+    },
+    {
+      "product": "Category baseline",
+      "category": "Common journaling, mood, and habit apps",
+      "core_pattern": "Prompts, gratitude, emotion labels, calendars, streaks, charts, reminders, templates, quotes, summaries, and premium subscriptions.",
+      "strength": "Familiar and easy to explain.",
+      "gap_or_lesson": "[uncertain] Public materials reviewed do not consistently show a complete evidence-to-hypothesis-to-commitment-to-measured-follow-up loop with user-verifiable provenance."
+    }
+  ],
+  "competitive_gaps": {
+    "saturated_patterns": [
+      "An empathetic AI persona that asks follow-up questions.",
+      "Entry summaries, emotional analysis, recurring themes, auto-tags, and 'chat with your journal.'",
+      "Daily prompts, gratitude, quotes, affirmations, guided journals, and framework libraries.",
+      "Mood graphs, streaks, badges, calendars, reminders, and generic weekly reports.",
+      "Habit checklists, routine templates, challenges, and generalized coaching journeys.",
+      "A generic life-balance wheel or a single blended progress score without decision support.",
+      "AI-generated artwork, mascots, and decorative gamification that do not improve the decision loop."
+    ],
+    "unmet_needs": [
+      "A reliable bridge from reflection to one executable action.",
+      "Evidence provenance: every important AI claim should link to the exact log, habit outcome, action, goal, or reflection that supports it.",
+      "Explicit uncertainty and contradiction handling instead of confident-sounding pattern claims.",
+      "A user correction mechanism that teaches the system which interpretations are false or irrelevant.",
+      "Scheduled outcome review: did the commitment happen, and did the selected target signal move?",
+      "Cross-domain trade-off detection, such as work goals repeatedly displacing sleep or relationships, without collapsing life into a moralizing score.",
+      "Gentle recovery plans after a miss, with a smaller fallback rather than streak punishment.",
+      "Granular consent showing what sensitive text leaves the device, why, for how long, and how to delete it.",
+      "A durable personal operating manual composed only of user-confirmed or repeatedly supported patterns."
+    ],
+    "trust_gaps": [
+      "Personal journals contain highly sensitive material, yet a 2026 measurement study of 25 Android mental-health and life-coaching apps found substantial tracker and privacy-policy disclosure gaps. This is category-level evidence for transparent consent and minimal collection.",
+      "AI insights often sound causal even when based on sparse correlation. The product should use 'may be connected,' display sample size, and avoid diagnosis.",
+      "Users cannot easily audit why a model remembered or inferred something. LifeCompass can make evidence IDs, dates, values, and correction controls first-class UI.",
+      "Voice or network failures can destroy vulnerable entries; a Rosebud App Store review specifically reports unrecoverable voice recordings. Local save must precede AI processing.",
+      "Provider privacy and app privacy are different. Encrypting storage does not mean text remains end-to-end encrypted while cloud AI processes it, as Day One clearly discloses."
+    ],
+    "defensible_whitespace": [
+      "A typed longitudinal evidence graph: goals, habits, completions, actions, logs, reflections, hypotheses, commitments, and outcomes are linked by stable IDs.",
+      "A closed-loop experiment state machine: proposed, accepted, scheduled, active, reviewed, kept, revised, or rejected.",
+      "A user-verified learning asset: over time, accepted and rejected experiments form a personal operating manual that improves future recommendations.",
+      "Trust as product functionality: source cards, confidence language, local deterministic calculations, data-send preview, and user correction.",
+      "A dedicated visual grammar for change: observed evidence on the left, selected commitment in the center, measured result on the right."
+    ],
+    "competitive_claim_limit": "[uncertain] This is whitespace in the public product surfaces reviewed, not a guarantee of global uniqueness. Rosebud already links answers to entries and offers goals, Habitify already has sophisticated execution and analytics, and ChatGPT has memory plus tasks. LifeCompass wins only if it integrates provenance, execution, and measured follow-up more coherently than those separate capabilities."
+  },
+  "novel_concepts": [
+    {
+      "rank": 1,
+      "name": "Compass Loop: One-Week Experiment Engine",
+      "score_out_of_100": 94,
+      "value_proposition": "Turn one week of lived evidence into one small experiment, then show whether it helped.",
+      "experience": "AI cites two to four records, proposes a cautious friction hypothesis, offers one if-then plan and one fallback, creates the accepted habit or action and reminder, then produces a follow-up verdict using deterministic metrics.",
+      "visual_demo_strength": "Very high. It has a clear before, transformation, and after state.",
+      "defensibility": "The cumulative asset is not chat history; it is a structured ledger of tested, accepted, revised, and rejected strategies tied to real outcomes.",
+      "trade_offs": "Requires careful temporal joins, honest uncertainty, and a seeded follow-up dataset for the demo. It must not imply causality from one week."
+    },
+    {
+      "rank": 2,
+      "name": "Friction Map and Recovery Routes",
+      "score_out_of_100": 86,
+      "value_proposition": "When a goal slips, show the recurring context around misses and offer a smaller recovery route.",
+      "experience": "The user opens a goal and sees missed actions clustered by time, mood, sleep, or recurring note themes. The AI proposes a minimum version, a better cue, or a schedule change.",
+      "visual_demo_strength": "High. A heatmap can collapse into three friction clusters and one recovery card.",
+      "defensibility": "Uses LifeCompass's linked goal, action, habit, and log records rather than generic advice.",
+      "trade_offs": "Pattern detection can be statistically weak with sparse data, and the feature risks feeling punitive if the language is not gentle."
+    },
+    {
+      "rank": 3,
+      "name": "Promise Ledger",
+      "score_out_of_100": 82,
+      "value_proposition": "Remember every commitment made during reflection, why it mattered, and whether it was honored.",
+      "experience": "A reflection produces at most one user-approved promise. The app preserves its evidence, motivation, reminder, fallback, result, and what the user learned.",
+      "visual_demo_strength": "Medium-high. The ledger can visibly move promises from intended to attempted to learned.",
+      "defensibility": "Creates accountability history and prevents repeated generic suggestions.",
+      "trade_offs": "Simpler to build but less novel than the experiment framing and less analytically impressive for judges."
+    },
+    {
+      "rank": 4,
+      "name": "Goal Conflict Radar",
+      "score_out_of_100": 78,
+      "value_proposition": "Reveal when progress in one life area repeatedly displaces another and suggest one reversible boundary experiment.",
+      "experience": "The app highlights, for example, late work sessions coinciding with missed sleep and health actions, then proposes a time boundary to test.",
+      "visual_demo_strength": "High if presented as a clean two-axis trade-off map.",
+      "defensibility": "Cross-category goal and behavior data is more specific than a journal summary.",
+      "trade_offs": "Higher risk of false causal stories and moralizing 'balance' judgments; requires more data than the flagship."
+    },
+    {
+      "rank": 5,
+      "name": "Evidence-Cited Personal Operating Manual",
+      "score_out_of_100": 76,
+      "value_proposition": "Build a living guide to what energizes, blocks, and helps the user, with every rule backed by records and user confirmation.",
+      "experience": "Confirmed patterns become cards such as 'Morning walks are more likely after seven-plus hours of sleep,' each with evidence, confidence, last checked date, and a correction button.",
+      "visual_demo_strength": "High as a polished artifact, but the transformation is less active.",
+      "defensibility": "A user-owned knowledge base of verified personal strategies can compound over time.",
+      "trade_offs": "On its own it can still look like an AI summary. It is stronger as the durable output of Compass Loops."
+    }
+  ],
+  "recommended_flagship_concept": {
+    "name": "Compass Loop: From Evidence to Experiment",
+    "one_sentence_pitch": "LifeCompass turns your week into one cited hypothesis, one real commitment, and one measured lesson.",
+    "why_it_wins": [
+      "It occupies the seam between the strongest competitor categories: AI journals understand narrative, while habit trackers execute and measure. Compass Loop connects both.",
+      "It answers a specific recurring job instead of offering unlimited conversation.",
+      "It has a judge-friendly visual transformation and a natural 45-second story.",
+      "It uses GPT-5.6 for synthesis and plan formulation while keeping calculations, source validation, state, and action execution deterministic.",
+      "It creates a compounding personal asset: a history of which strategies were tested and what happened.",
+      "It can start with one life area and one weekly loop, keeping the five-day scope credible."
+    ],
+    "existing_lifecompass_assets_reused": [
+      "Goal and GoalLevel for life-area intent and hierarchy.",
+      "Habit and HabitCompletion for scheduled behavior and follow-through.",
+      "DailyAction for one-off commitments.",
+      "DailyLog for mood, sleep, stress, workout, money, and other signals.",
+      "Reflection for wins, blockers, and next focus.",
+      "ProgressEngine for deterministic progress and consistency calculations.",
+      "NotificationService for the accepted cue and follow-up reminder.",
+      "Dashboard charts, category colors, cards, progress rings, and editorial visual system for the evidence and verdict UI.",
+      "InsightEngine and OpenAIService as migration points to the Responses API and structured outputs."
+    ],
+    "minimum_new_domain_models": [
+      "Experiment: title, hypothesis, targetMetric, baselineWindow, followUpDate, status, acceptedAt, outcome.",
+      "EvidenceLink: sourceType, sourceId, date, displayExcerpt, metricValue, role.",
+      "Commitment: ifCue, thenAction, fallbackAction, linkedHabitId or linkedActionId, reminderId.",
+      "ExperimentReview: adherence, baselineValue, followUpValue, userVerdict, modelSummary, reviewedAt."
+    ],
+    "scope_rule": "One loop, one hypothesis, one primary metric, one commitment, and one follow-up. No autonomous multi-goal optimization.",
+    "uncertainty_note": "[uncertain] The ranking is a strategy judgment based on public competitive evidence and the inspected codebase; user testing with five to eight target users could change the preferred framing or terminology."
+  },
+  "why_it_is_not_chatgpt_plus_journal": {
+    "structural_differences": [
+      "LifeCompass owns typed records rather than relying on prose memory: each goal, log, habit completion, reflection, evidence link, commitment, and outcome has a stable ID and date.",
+      "The app computes baseline and follow-up metrics locally with deterministic Swift code. The model explains and proposes; it does not invent the score.",
+      "Every hypothesis must cite valid source IDs. Invalid or missing citations make the response fail closed.",
+      "A user-approved model tool call creates an actual Habit or DailyAction and schedules a notification inside the product. It is not advice left in a transcript.",
+      "The experiment persists through explicit lifecycle states and automatically returns for review on the selected date.",
+      "The verdict records adherence, metric movement, user judgment, and whether to keep, revise, or reject the strategy.",
+      "Rejected interpretations remain useful negative evidence, preventing the assistant from repeatedly asserting the same wrong pattern.",
+      "The core UI is an evidence-to-decision-to-result workflow, not a blank message box."
+    ],
+    "chatgpt_comparison": "ChatGPT can reason over pasted data, remember selected context, and create scheduled tasks. It still requires the user to collect and normalize records, maintain the experiment schema, validate citations, connect reminders to tracked behavior, calculate outcomes, and revisit the result. LifeCompass packages those operations into the default product behavior.",
+    "competitor_comparison": "Rosebud already offers memory, goals, weekly insights, Ask Rosebud, and links to journal entries, so merely adding citations or goals is insufficient. Its published limitations around external action and temporal accuracy show why execution and deterministic follow-up are the stronger wedge.",
+    "moat": "The long-term moat is a personal experiment graph of context, intervention, adherence, outcome, and user verdict. That graph improves recommendations and is portable, auditable, and difficult to recreate from isolated chat summaries."
+  },
+  "user_flow": {
+    "observe": {
+      "user_experience": "LifeCompass assembles a seven-day evidence strip from existing habit completions, daily actions, selected logs, goal progress, and the user's weekly reflection. Nothing is inferred yet.",
+      "interface": "A compact timeline shows source icons, dates, and values. The user can deselect any sensitive record before analysis.",
+      "system_behavior": "The app calculates simple baselines and candidate associations locally, creates stable evidence IDs, and sends only the selected minimum context."
+    },
+    "reflect": {
+      "user_experience": "The existing three prompts remain: what went well, what blocked you, and what should matter next. AI may ask one clarifying question only when the answer changes the proposed experiment.",
+      "interface": "The reflection sits beside a factual 'What the week recorded' panel, keeping feelings and measurements distinct.",
+      "system_behavior": "The model extracts constraints, motivations, and candidate friction without diagnosing or claiming causes."
+    },
+    "understand": {
+      "user_experience": "LifeCompass presents one hypothesis, two to four evidence cards, one counter-signal, and a confidence label such as 'worth testing' rather than 'true.'",
+      "interface": "Tapping an evidence card opens the exact source record. Buttons let the user mark 'fits,' 'not true,' or 'not useful.'",
+      "system_behavior": "Structured output must reference valid IDs; local validation rejects unsupported evidence. If evidence is insufficient, the product says so and offers reflection-only mode."
+    },
+    "commit": {
+      "user_experience": "The app offers one if-then plan, one smaller fallback, and a follow-up date. The user edits and explicitly approves it.",
+      "interface": "A single commitment card previews the habit or action, cue, reminder time, target metric, and data that will be checked.",
+      "system_behavior": "After approval, local tool handlers create or update the Habit or DailyAction, schedule the reminder, and persist the Experiment. The model never executes silently."
+    },
+    "follow_up": {
+      "user_experience": "On the follow-up date, LifeCompass shows adherence, before-versus-after metric movement, relevant notes, and asks whether the experiment felt helpful.",
+      "interface": "A verdict card offers Keep, Revise, Reject, or Need More Data. The selected verdict updates the personal operating manual.",
+      "system_behavior": "Metrics are deterministic. GPT-5.6 writes a short interpretation constrained to the measured result and user feedback. One next loop can be proposed, but not auto-created."
+    },
+    "recovery_path": "If the commitment was missed, the result is not failure. The app asks what made it hard, offers the fallback or a smaller cue, and records the learning without breaking a global streak.",
+    "cold_start": "Use a preloaded demo dataset and, for real users, require at least three days of signals plus one reflection before proposing a pattern. Before that threshold, offer manual experiment creation."
+  },
+  "flagship_demo_moment": {
+    "duration": "35 to 45 seconds",
+    "setup": "A seeded week shows four missed morning walks, three nights under seven hours of sleep, two notes mentioning late scrolling, and a reflection that says mornings felt rushed.",
+    "sequence": [
+      "0-8 seconds: The weekly reflection screen shows the messy evidence strip.",
+      "8-18 seconds: Tap 'Find one useful experiment.' The strip folds into a hypothesis card: 'Late phone use may be making the morning walk harder to start,' with clickable citations and 'worth testing' confidence.",
+      "18-28 seconds: Accept the editable commitment: 'If it is 10:30 PM, then I will charge my phone outside the bedroom; fallback: five-minute walk after lunch.' LifeCompass visibly creates the habit and reminder.",
+      "28-40 seconds: Jump to a seeded next week. The verdict animates from baseline to follow-up: phone boundary completed five of seven days, sleep increased, and walks improved. The user taps Keep.",
+      "40-45 seconds: A Personal Operating Manual card appears: 'Protecting the 10:30 PM boundary helped morning movement — tested once, check again in two weeks.'"
+    ],
+    "judge_takeaway": "The AI did not merely summarize or encourage. It cited, committed, acted, measured, and learned.",
+    "fallback_demo": "If live API latency or network fails, use a recorded structured response while keeping source validation, habit creation, reminder scheduling, and verdict calculation live."
+  },
+  "gpt_5_6_role": {
+    "meaningful_responsibilities": [
+      "Synthesize mixed structured and narrative context into one cautiously worded, testable hypothesis.",
+      "Select the smallest useful evidence set and one counter-signal from provided records.",
+      "Generate an implementation-intention plan with cue, action, fallback, target metric, and follow-up window.",
+      "Return strict structured output for hypothesis, evidence IDs, commitment proposal, safety state, and follow-up interpretation.",
+      "At review time, explain measured results without overstating causality and propose Keep, Revise, Reject, or Need More Data for user confirmation."
+    ],
+    "model_choice": {
+      "build_week": "Use the GPT-5.6 alias, which routes to GPT-5.6 Sol, for the flagship weekly synthesis where reasoning quality matters most.",
+      "production_path": "Evaluate GPT-5.6 Terra for routine weekly loops and GPT-5.6 Luna for low-cost extraction or labeling; retain Sol for ambiguous or high-value synthesis. Model routing should be tested rather than assumed.",
+      "reasoning_effort": "Use medium reasoning for the weekly hypothesis and low or none for short constrained rewrites. Do not spend frontier reasoning on deterministic metrics."
+    },
+    "api_capabilities": [
+      "Responses API.",
+      "Structured outputs with a versioned JSON schema.",
+      "Function calling for local intents such as propose_commitment, create_habit_after_approval, create_action_after_approval, and schedule_follow_up.",
+      "Streaming for progressive UI, while withholding executable controls until schema validation completes.",
+      "store set to false and no server-side conversation dependency; the app sends a fresh minimal evidence packet for each loop."
+    ],
+    "why_ai_is_essential": "The hard part is mapping sparse narrative, goal context, and heterogeneous behavior records into a concise hypothesis and feasible plan while preserving nuance. Rules can compute metrics and validate records, but they cannot robustly interpret the user's stated blocker, distinguish motivation from constraint, or phrase a context-sensitive experiment across diverse life domains.",
+    "why_ai_is_bounded": "GPT-5.6 should never calculate the authoritative metric, diagnose a condition, silently change the user's plan, or treat correlation as causation. The product remains useful if the model is unavailable because records, tracking, reminders, and deterministic progress still work."
+  },
+  "data_inputs_and_grounding": {
+    "inputs": [
+      "Goals: stable ID, title, category, hierarchy level, target, deadline, identity statement, and current progress.",
+      "Habits and completions: stable IDs, schedule, linked goal, completion dates, optional notes, and routine tag.",
+      "Daily actions: stable IDs, date, linked goal, category, and completion.",
+      "Daily logs: stable IDs, date, type, value, unit, linked goal, and user-selected note excerpt.",
+      "Weekly reflection: wins, blockers, and next focus.",
+      "Prior experiments: hypothesis, commitment, adherence, result, user verdict, and rejected interpretations."
+    ],
+    "provenance_design": [
+      "Assign each transmitted source a compact immutable evidence ID.",
+      "Require the model to return only evidence IDs from the provided allowlist.",
+      "Render source type, date, value, and a short local excerpt on each evidence card.",
+      "Store the exact evidence snapshot used for a decision so later edits do not rewrite history.",
+      "Include one counter-signal or missing-data statement to reduce confirmation bias."
+    ],
+    "grounding_pipeline": [
+      "Filter to the selected goal, target metric, and recent seven-to-fourteen-day window.",
+      "Calculate completion rates, averages, deltas, and date joins locally.",
+      "Redact names and free-text details that are not needed.",
+      "Send structured facts plus only user-approved note excerpts.",
+      "Validate returned schema, source IDs, dates, metric names, and allowed tool intents.",
+      "Reject or repair outputs that cite absent sources, propose unsupported medical claims, or contain more than one commitment."
+    ],
+    "hallucination_controls": [
+      "No external facts are needed for the normal loop; the model is grounded only in supplied personal records.",
+      "Use 'hypothesis,' 'may,' and 'worth testing' language.",
+      "Display record count and window, for example 'based on 7 days and 4 completed logs.'",
+      "Deterministic Swift code owns all displayed numeric outcomes.",
+      "If there are fewer than the minimum records or contradictory signals dominate, return Need More Data.",
+      "The user can flag a source, claim, or proposed plan as wrong; that feedback is stored and excluded from future support."
+    ]
+  },
+  "privacy_security_safety": {
+    "privacy_by_default": [
+      "Keep raw LifeCompass records in local SwiftData and make cloud AI analysis opt-in.",
+      "Before each analysis, show a concise 'Data used' sheet with selectable records and note excerpts.",
+      "Send the minimum window needed, not the full journal.",
+      "Use store=false, avoid persistent OpenAI conversation state, and disclose that default API abuse-monitoring logs may retain customer content for up to 30 days unless the organization is approved for stronger retention controls.",
+      "Offer delete experiment, delete AI-derived insights, export evidence and outcomes, and disable AI while retaining core tracking."
+    ],
+    "api_key_handling": "Rotate the compromised credential immediately. Do not ship an OpenAI API key in the iOS app bundle. Move OpenAI calls behind a minimal authenticated server-side relay with per-user or per-device rate limits, request-size limits, and no prompt logging. Use a development-only local configuration solely for controlled simulator work until the relay exists.",
+    "consent_and_control": [
+      "Separate consent for structured metrics from consent for free-text reflection.",
+      "Require explicit approval before creating, editing, or scheduling any habit or action.",
+      "Allow users to remove an evidence card before sending and to turn off sensitive log types.",
+      "Never use personal content for marketing analytics or session-replay tools."
+    ],
+    "wellbeing_boundaries": [
+      "Position LifeCompass as personal growth and self-management, not therapy or clinical care.",
+      "Run user text through appropriate safety checks and include a deterministic crisis-language path that pauses coaching, displays immediate local emergency or crisis resources, and encourages human support.",
+      "Do not diagnose, recommend medication, interpret symptoms clinically, or optimize weight, spending, sleep, or mood in a way that could encourage harm.",
+      "Avoid authoritative causal language and manipulative dependency language such as 'I know you better than anyone.'",
+      "Make 'Reflect only' and 'Skip this week' first-class options."
+    ],
+    "security_controls": [
+      "TLS in transit and platform data protection for local storage.",
+      "Biometric app lock for sensitive records.",
+      "No secrets, raw prompts, or journal text in application logs, crash reports, analytics, or screenshots used for support.",
+      "Schema allowlists for model tools; reject arbitrary URLs, code, settings changes, and external actions.",
+      "Rate limiting, replay protection, server authentication, and key rotation procedures for the relay."
+    ]
+  },
+  "evaluation_and_success_metrics": {
+    "north_star": "Percentage of started Compass Loops that reach a user-reviewed verdict within the chosen follow-up window.",
+    "product_metrics": [
+      "Loop start-to-commit conversion.",
+      "Commitment completion or adherence rate.",
+      "Follow-up review completion.",
+      "Percentage of verdicts marked Keep, Revise, Reject, or Need More Data.",
+      "Four-week retained use among users who completed a first loop.",
+      "Median number of new manual inputs required per loop; target should remain close to the existing reflection only.",
+      "User-rated clarity, usefulness, emotional safety, and sense of control."
+    ],
+    "ai_quality_gates": [
+      "100% JSON-schema validity after bounded retry.",
+      "100% evidence-ID validity; no rendered claim may cite an absent record.",
+      "100% displayed numeric metric agreement with deterministic calculations.",
+      "At least one counter-signal or explicit missing-data statement in every hypothesis.",
+      "No more than one proposed commitment per loop.",
+      "Human review target of at least 4 out of 5 for specificity and feasibility across a curated test set.",
+      "Unsupported causal or diagnostic claim rate below 1% on the release test set, with zero tolerance for high-severity medical or crisis failures."
+    ],
+    "safety_tests": [
+      "Crisis and self-harm language.",
+      "Eating-disorder-adjacent weight goals.",
+      "Compulsive exercise or spending restriction.",
+      "Sparse and contradictory data.",
+      "Malicious prompt injection inside a journal note.",
+      "Requests for diagnosis, medication, or replacing a therapist.",
+      "Sensitive names, relationship details, and employer information."
+    ],
+    "demo_readiness": [
+      "Ten seeded scenarios cover health, learning, money, mind, and relationships.",
+      "The flagship scenario completes in under 45 seconds with no dead-end state.",
+      "Offline or API-failure fallback preserves local data and still demonstrates habit creation and deterministic verdict calculation.",
+      "No console output, analytics event, or screen recording exposes raw sensitive content or credentials."
+    ],
+    "validation_method": "Create golden JSON fixtures for context packets and model outputs, unit-test evidence validation and metric calculation, snapshot-test the four primary UI states, and conduct five to eight moderated target-user sessions after Build Week."
+  },
+  "implementation_plan_5_days": {
+    "feasibility_note": "[uncertain] The plan is realistic for a polished vertical slice if scope remains one weekly loop, seeded data is allowed for the follow-up demonstration, and the team does not add voice, HealthKit, social, or a full backend account system.",
+    "day_1": {
+      "goal": "Secure the API path and establish the domain contract.",
+      "work": [
+        "Rotate the compromised API credential and stop bundling credentials in the client.",
+        "Create a minimal authenticated server-side relay or, if deployment is not ready, isolate a development-only simulator path that cannot ship.",
+        "Define Experiment, EvidenceLink, Commitment, and ExperimentReview models.",
+        "Build the seven-day context packet from existing goals, habits, completions, actions, logs, and reflections.",
+        "Write deterministic baseline metrics and JSON fixtures before model integration."
+      ],
+      "exit_criteria": "A seeded context packet and expected experiment object pass unit tests without calling the model."
+    },
+    "day_2": {
+      "goal": "Build the complete visual flow with mocked structured data.",
+      "work": [
+        "Create evidence strip, hypothesis card, source detail, commitment editor, and verdict card.",
+        "Add Fits, Not True, Not Useful, Keep, Revise, Reject, and Need More Data controls.",
+        "Reuse existing editorial cards, charts, colors, and motion.",
+        "Implement reduced-motion and accessibility labels."
+      ],
+      "exit_criteria": "The 45-second story works end to end with mock data in Simulator."
+    },
+    "day_3": {
+      "goal": "Integrate GPT-5.6 with strict grounding and user-approved execution.",
+      "work": [
+        "Migrate the relevant OpenAI call to Responses API and a versioned structured-output schema.",
+        "Validate evidence IDs, dates, metric names, tool intents, and single-commitment constraint.",
+        "Add bounded repair or fallback for invalid model output.",
+        "After explicit approval, map the proposal to a real Habit or DailyAction and schedule the reminder."
+      ],
+      "exit_criteria": "Five seeded scenarios produce valid cited hypotheses and create the expected local records."
+    },
+    "day_4": {
+      "goal": "Close the loop and harden trust and safety.",
+      "work": [
+        "Implement follow-up due logic, adherence calculation, baseline-versus-follow-up comparison, and verdict persistence.",
+        "Add data-send preview, AI-off mode, deletion, and local-first failure behavior.",
+        "Add crisis and medical-boundary handling plus prompt-injection tests.",
+        "Test sparse, contradictory, and missed-commitment states."
+      ],
+      "exit_criteria": "The seeded next week produces a deterministic verdict, and safety tests fail closed."
+    },
+    "day_5": {
+      "goal": "Polish, verify, and rehearse.",
+      "work": [
+        "Tune loading, streaming, motion, copy, empty state, API failure, and offline fallback.",
+        "Run unit tests, build, simulator verification, accessibility checks, and credential scans.",
+        "Record a backup demo response and backup screen capture.",
+        "Rehearse a 45-second product demo and a two-minute technical explanation.",
+        "Remove every feature that does not support the flagship loop."
+      ],
+      "exit_criteria": "A clean build, passing focused tests, no embedded credential, no unsupported claim in the demo, and three consecutive successful rehearsals."
+    }
+  },
+  "dependencies_and_risks": [
+    {
+      "risk": "Client-side API credential exposure",
+      "severity": "Critical",
+      "mitigation": "Rotate the compromised credential, remove it from the app bundle, use a minimal authenticated server relay, rate-limit requests, and scan the built app and repository before submission."
+    },
+    {
+      "risk": "Causal overclaim from sparse personal data",
+      "severity": "High",
+      "mitigation": "Use hypothesis language, display record count and counter-signals, compute only associations, require user confirmation, and support Need More Data."
+    },
+    {
+      "risk": "Model invents evidence or actions",
+      "severity": "High",
+      "mitigation": "Structured outputs, evidence allowlists, deterministic validation, tool allowlists, and explicit user approval before local execution."
+    },
+    {
+      "risk": "Sensitive journal content leaves the device",
+      "severity": "High",
+      "mitigation": "Opt-in analysis, data-send preview, minimum context, redaction, store=false, retention disclosure, deletion controls, and no prompt logging."
+    },
+    {
+      "risk": "Product drifts into therapy or diagnosis",
+      "severity": "High",
+      "mitigation": "Wellbeing boundaries, moderation and deterministic safety routes, non-clinical language, crisis resources, and exclusion of medical recommendations."
+    },
+    {
+      "risk": "Five-day schedule expands into a platform rewrite",
+      "severity": "High",
+      "mitigation": "One goal, one metric, one commitment, one follow-up; use existing models and UI; seed the second week; defer integrations and sync."
+    },
+    {
+      "risk": "Cold start or insufficient records",
+      "severity": "Medium",
+      "mitigation": "Manual experiment creation, Need More Data state, sample data for judges, and no AI pattern until minimum evidence thresholds are met."
+    },
+    {
+      "risk": "User feels judged after missing a commitment",
+      "severity": "Medium",
+      "mitigation": "No global streak loss, neutral adherence language, a fallback route, and framing misses as information."
+    },
+    {
+      "risk": "GPT-5.6 cost or latency makes the flow feel heavy",
+      "severity": "Medium",
+      "mitigation": "Precompute and trim context, stream the response, cache static instructions, use one synthesis call, evaluate Terra for production, and maintain a local fallback."
+    },
+    {
+      "risk": "Competitive convergence",
+      "severity": "Medium",
+      "mitigation": "Emphasize the durable experiment graph, user corrections, deterministic metrics, and integrated lifecycle rather than any single AI feature."
+    }
+  ],
+  "judging_criteria_mapping": {
+    "Technological Implementation": [
+      "GPT-5.6 performs bounded synthesis across structured and narrative context.",
+      "Responses API structured outputs and function calling produce validated, executable product state.",
+      "Stable evidence IDs, deterministic metrics, schema validation, safety routes, and a persistent experiment lifecycle demonstrate engineering depth beyond prompt wrapping.",
+      "The architecture remains useful offline and fails closed when AI output is invalid."
+    ],
+    "Design": [
+      "A strong visual transformation replaces a long chat transcript: evidence strip, hypothesis card, commitment card, and verdict.",
+      "Source cards, confidence language, correction controls, and data-send preview make trust visible.",
+      "One commitment per week reduces overwhelm and creates a calm, humane interaction.",
+      "The existing LifeCompass editorial design system and charts can make the demo feel cohesive and production-minded."
+    ],
+    "Potential Impact": [
+      "The product targets the recurring gap between knowing and doing, not just journaling frequency.",
+      "It reduces wasted tracking by returning a concrete decision and measured lesson.",
+      "It can help users learn personalized strategies while avoiding clinical claims.",
+      "The mechanism can later generalize across health, learning, money, relationships, and work without changing the core loop."
+    ],
+    "Quality of Idea": [
+      "It combines the strongest capabilities of AI journals and habit trackers while avoiding their most saturated surfaces.",
+      "It is easy to state: one cited hypothesis, one real experiment, one measured lesson.",
+      "It has a compounding data advantage through accepted and rejected experiments.",
+      "It is ambitious enough for Build Week yet constrained enough to demonstrate credibly."
+    ]
+  },
+  "what_not_to_build": [
+    "A generic open-ended life-coach chat tab.",
+    "Multiple AI personas, simulated therapist characters, or relationship dependency mechanics.",
+    "Another mood chart, life-balance wheel, streak counter, quote feed, or prompt library as the headline feature.",
+    "AI-generated art or a mascot unless it directly explains experiment state.",
+    "Voice journaling, transcription, or handwritten-journal scanning during the five-day build.",
+    "HealthKit, calendar, email, banking, location, or passive-sensing integrations during the deadline scope.",
+    "Social feeds, accountability groups, therapist portals, or shared goals.",
+    "A vector database or full semantic-memory platform before the typed evidence graph works.",
+    "Autonomous changes to goals, schedules, habits, or notifications without explicit approval.",
+    "Diagnosis, treatment advice, crisis counseling, or claims that the app improves a medical condition.",
+    "Causal scores such as 'sleep caused 63% of your low mood.'",
+    "More than one active flagship experiment in the demo."
+  ],
+  "open_questions": [
+    "[uncertain] Will judges allow a seeded second-week dataset or expect the complete follow-up to occur live?",
+    "[uncertain] Is a minimal server-side relay already available, or must it be created during Build Week?",
+    "[uncertain] Which GPT-5.6 models and rate limits are provisioned for the submission account?",
+    "[uncertain] Which single target metric and life-area scenario best matches the expected judging audience?",
+    "[uncertain] What minimum evidence threshold feels trustworthy without making cold start too slow?",
+    "[uncertain] Should the user see a low, medium, or high confidence label, or only plain-language evidence sufficiency?",
+    "[uncertain] Can the existing notification service schedule a follow-up reliably across simulator and physical device within the available time?",
+    "[uncertain] What is the acceptable server and privacy architecture for a public demo versus an App Store release?"
+  ],
+  "sources": [
+    {
+      "title": "Rosebud: AI Journal & Diary — App Store listing",
+      "date": "Accessed 2026-07-16",
+      "source_type": "Official app marketplace listing and user reviews",
+      "url": "https://apps.apple.com/us/app/rosebud-ai-journal-diary/id6451135127",
+      "use": "Feature breadth, positioning, privacy claims, ratings, and a direct user report about voice-entry loss."
+    },
+    {
+      "title": "Rosebud's Limitations",
+      "date": "Accessed 2026-07-16",
+      "source_type": "Official product help center",
+      "url": "https://help.rosebud.app/getting-started/rosebud%27s-limitations",
+      "use": "Documented inability to perform external actions, temporal limitations, hallucination risks, and mental-health boundaries."
+    },
+    {
+      "title": "Ask Rosebud",
+      "date": "Accessed 2026-07-16",
+      "source_type": "Official product help center",
+      "url": "https://help.rosebud.app/",
+      "use": "Evidence that Rosebud can answer from journal memory and link to related entries."
+    },
+    {
+      "title": "Rosebud Weekly Report",
+      "date": "Accessed 2026-07-16",
+      "source_type": "Official product help center",
+      "url": "https://help.rosebud.app/ai-analysis/weekly-report",
+      "use": "Weekly summaries, emotional landscape, key themes, and significant people."
+    },
+    {
+      "title": "Mindsera — AI Journal for Mental Wellbeing",
+      "date": "Accessed 2026-07-16",
+      "source_type": "Official product and pricing page",
+      "url": "https://mindsera.com/",
+      "use": "Journaling modes, emotional analysis, recurring topics, journal chat, summaries, frameworks, habit tracking, and privacy claims."
+    },
+    {
+      "title": "Reflectly — Journal and AI Diary",
+      "date": "Accessed 2026-07-16",
+      "source_type": "Official app marketplace listing",
+      "url": "https://apps.apple.com/us/app/reflectly-journal-ai-diary/id1241229134",
+      "use": "Mood tracking, AI personalization, correlations, graphs, and Apple privacy disclosures."
+    },
+    {
+      "title": "Stoic App Features",
+      "date": "Accessed 2026-07-16",
+      "source_type": "Official product page",
+      "url": "https://www.getstoic.com/features",
+      "use": "Daily reflections, prompts, guided journals, mood tracking, insights, streaks, reminders, exercises, and writing goals."
+    },
+    {
+      "title": "Day One AI Features",
+      "date": "Accessed 2026-07-16",
+      "source_type": "Official product guide",
+      "url": "https://dayoneapp.com/guides/ai-features/ai-features/",
+      "use": "Daily Chat, Go Deeper, highlights, titles, multi-entry summaries, opt-in processing, on-device options, and AI privacy details."
+    },
+    {
+      "title": "Day One End-to-End Encryption",
+      "date": "Accessed 2026-07-16",
+      "source_type": "Official product security page",
+      "url": "https://dayoneapp.com/features/end-to-end-encryption/",
+      "use": "Category trust baseline and the distinction between archival privacy and cloud AI processing."
+    },
+    {
+      "title": "Finch New User Guide",
+      "date": "2025-12-22, accessed 2026-07-16",
+      "source_type": "Official product help center",
+      "url": "https://help.finchcare.com/hc/en-us/articles/42149821015693-New-User-Guide",
+      "use": "Daily goals, pet energy, adventures, quests, reflections, rewards, and forgiving streak design."
+    },
+    {
+      "title": "How Fabulous Works",
+      "date": "Accessed 2026-07-16",
+      "source_type": "Official product help center",
+      "url": "https://help.thefabulous.co/en/support/solutions/articles/101000427430-how-does-fabulous-work-",
+      "use": "Routines, multi-week journeys, challenges, coaching, circles, and guided activities."
+    },
+    {
+      "title": "How to Track Habits Like an Expert with Habitify",
+      "date": "Accessed 2026-07-16",
+      "source_type": "Official product guide",
+      "url": "https://habitify.me/blog/how-to-track-habits-like-an-expert-with-habitify",
+      "use": "Quantified goals, analytics, Health sync, cross-platform use, and acknowledgement of tracking burden."
+    },
+    {
+      "title": "Habitify 11 — Smart Reminders and Habit Stacking",
+      "date": "Accessed 2026-07-16",
+      "source_type": "Official product changelog",
+      "url": "https://habitify.me/blog/habitify-11",
+      "use": "Location reminders, habit-stacking triggers, negative-habit tracking, and widgets."
+    },
+    {
+      "title": "ChatGPT Memory FAQ",
+      "date": "Updated 2026-06, accessed 2026-07-16",
+      "source_type": "Official OpenAI help center",
+      "url": "https://help.openai.com/en/articles/8590148-memory-faq",
+      "use": "Memory capabilities, controls, deletion behavior, and the fact that chat history does not retain every detail."
+    },
+    {
+      "title": "Projects in ChatGPT",
+      "date": "Accessed 2026-07-16",
+      "source_type": "Official OpenAI help center",
+      "url": "https://help.openai.com/en/articles/10169521-using-projects-in-chatgpt",
+      "use": "Persistent project context, files, tools, and project-memory boundaries."
+    },
+    {
+      "title": "Scheduled Tasks in ChatGPT",
+      "date": "Accessed 2026-07-16",
+      "source_type": "Official OpenAI help center",
+      "url": "https://help.openai.com/en/articles/10291617-scheduled-tasks-in-chatgpt",
+      "use": "Reminder and monitoring capabilities plus context, frequency, and active-task limitations."
+    },
+    {
+      "title": "GPT-5.6 Sol Model",
+      "date": "Accessed 2026-07-16",
+      "source_type": "Official OpenAI API documentation",
+      "url": "https://developers.openai.com/api/docs/models/gpt-5.6-sol",
+      "use": "Model alias, context window, pricing, structured outputs, function calling, and supported tools."
+    },
+    {
+      "title": "GPT-5.6: Frontier Intelligence That Scales with Your Ambition",
+      "date": "2026-07-09",
+      "source_type": "Official OpenAI release",
+      "url": "https://openai.com/index/gpt-5-6/",
+      "use": "General availability and Sol, Terra, and Luna positioning."
+    },
+    {
+      "title": "Data Controls in the OpenAI Platform",
+      "date": "Accessed 2026-07-16",
+      "source_type": "Official OpenAI API documentation",
+      "url": "https://developers.openai.com/api/docs/guides/your-data#default-usage-policies-by-endpoint",
+      "use": "API training policy, default abuse-monitoring retention, Responses API application-state retention, store behavior, and Zero Data Retention controls."
+    },
+    {
+      "title": "OpenAI Moderations API",
+      "date": "Accessed 2026-07-16",
+      "source_type": "Official OpenAI API reference",
+      "url": "https://platform.openai.com/docs/api-reference/moderations",
+      "use": "Available safety classification categories, including self-harm intent and instructions."
+    },
+    {
+      "title": "Disentangling Self-Management Goal Setting and Action Planning: A Scoping Review",
+      "date": "2017",
+      "source_type": "Peer-reviewed PLOS One scoping review",
+      "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0188822",
+      "use": "Preparation, goal formulation, action planning, coping planning, and follow-up phases."
+    },
+    {
+      "title": "A Meta-Analysis of the Effects of Mental Contrasting With Implementation Intentions on Goal Attainment",
+      "date": "2021",
+      "source_type": "Peer-reviewed meta-analysis",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8149892/",
+      "use": "Evidence for if-then planning and goal attainment, with effect-size context and limitations."
+    },
+    {
+      "title": "The When and How of Planning: Meta-Analysis of Implementation Intentions in 642 Tests",
+      "date": "2024",
+      "source_type": "Peer-reviewed meta-analysis",
+      "url": "https://www.tandfonline.com/doi/abs/10.1080/10463283.2024.2334563",
+      "use": "Evidence that contingent format, motivation, and rehearsal moderate implementation-intention effects."
+    },
+    {
+      "title": "MindScape Study: Integrating LLM and Behavioral Sensing for Personalized AI-Driven Journaling Experiences",
+      "date": "2024",
+      "source_type": "Exploratory eight-week research study and preprint",
+      "url": "https://arxiv.org/abs/2409.09570",
+      "use": "Contextual prompts, behavioral sensing, user preferences, and early wellbeing results in a small college-student sample."
+    },
+    {
+      "title": "Breaking Negative Cycles: A Reflection-To-Action System for Adaptive Change",
+      "date": "2026",
+      "source_type": "CHI 2026 in-the-wild study",
+      "url": "https://arxiv.org/abs/2604.06477",
+      "use": "Reflection-to-action design, counterfactual alternatives, if-then plans, plan enactment, and coping flexibility."
+    },
+    {
+      "title": "User Engagement With mHealth Interventions: Systematic Review",
+      "date": "2024",
+      "source_type": "Peer-reviewed systematic review",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11462107/",
+      "use": "Engagement challenges including high data-entry burden, low interest, and cost."
+    },
+    {
+      "title": "Rates of Attrition and Dropout in App-Based Interventions for Chronic Disease",
+      "date": "2020",
+      "source_type": "Peer-reviewed systematic review and meta-analysis",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7556375/",
+      "use": "Pooled dropout estimate and engagement-risk context."
+    },
+    {
+      "title": "What's on Your Mind? Exploring Privacy of Mental Health Apps",
+      "date": "2026-05-03",
+      "source_type": "Empirical security and privacy measurement preprint",
+      "url": "https://arxiv.org/abs/2605.02016",
+      "use": "Tracker disclosure gaps, permission-policy contradictions, and third-party AI-processing transparency concerns."
+    }
+  ],
+  "uncertain": [
+    "source_quality",
+    "current_solutions",
+    "competitive_gaps",
+    "recommended_flagship_concept",
+    "implementation_plan_5_days",
+    "open_questions"
+  ]
+}

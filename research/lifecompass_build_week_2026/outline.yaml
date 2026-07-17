@@ -1,0 +1,39 @@
+topic: research/lifecompass_build_week_2026
+title: LifeCompass OpenAI Build Week 2026 Winning Strategy
+items:
+  - name: Evidence-Based Closed-Loop Reflection
+    category: Behavioral science and user impact
+    description: >
+      Research peer-reviewed and high-quality evidence on reflection, expressive
+      writing, self-monitoring, implementation intentions, behavior-change
+      techniques, tiny experiments, feedback loops, and adherence. Determine
+      which mechanisms can turn LifeCompass from a passive journal or tracker
+      into a credible closed-loop product that helps a specific everyday user
+      notice a pattern, choose one action, and learn whether it worked. Include
+      limitations, counter-evidence, safety boundaries, and measurable outcomes.
+  - name: Competitive Whitespace and Winning Product Concepts
+    category: Market and product strategy
+    description: >
+      Analyze the current landscape of AI journals, reflection companions,
+      habit trackers, personal growth apps, and general-purpose AI assistants.
+      Include representative products such as Rosebud, Mindsera, Reflectly,
+      Stoic, Day One, Finch, Fabulous, Habitify, and ChatGPT where evidence is
+      available. Identify saturated patterns, unmet needs, trust gaps, and
+      defensible whitespace. Generate and rank concrete LifeCompass concepts
+      that are novel, useful, visually demonstrable, and stronger than
+      "ChatGPT plus a journal."
+  - name: GPT-5.6 Architecture Safety and Demo Strategy
+    category: Technical design and competition execution
+    description: >
+      Use official OpenAI and Apple sources where applicable to design a
+      competition-ready implementation centered on meaningful GPT-5.6 use.
+      Evaluate Responses API, reasoning, structured outputs, longitudinal
+      grounding, explainable evidence, server-side API-key protection, privacy
+      consent, wellbeing safety, caching, fallbacks, evaluation, and native iOS
+      interaction opportunities. Produce a realistic five-day scope, a
+      frictionless judge-testing path, and a sub-three-minute demo strategy
+      mapped to all four OpenAI Build Week judging criteria.
+execution:
+  batch_size: 3
+  items_per_agent: 1
+  output_dir: /Users/biswajitbastia/Desktop/ML_AI/Reflection/research/lifecompass_build_week_2026/results

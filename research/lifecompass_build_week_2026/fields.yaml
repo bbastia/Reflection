@@ -1,0 +1,107 @@
+topic: LifeCompass OpenAI Build Week 2026 Winning Strategy
+field_categories:
+  - category: Decision framing
+    fields:
+      - name: research_question
+        description: The concrete product or implementation decision this research answers.
+        detail_level: brief
+        required: true
+      - name: executive_summary
+        description: The most decision-relevant findings and conclusion.
+        detail_level: detailed
+        required: true
+      - name: target_user
+        description: A specific primary audience, context, needs, and exclusions.
+        detail_level: detailed
+        required: true
+      - name: problem_severity_and_frequency
+        description: Evidence for how often the problem occurs and why it matters.
+        detail_level: moderate
+        required: true
+  - category: Evidence and landscape
+    fields:
+      - name: evidence_base
+        description: Key findings, mechanisms, market evidence, and important counter-evidence.
+        detail_level: detailed
+        required: true
+      - name: source_quality
+        description: Assessment of source authority, study limitations, recency, and conflicts.
+        detail_level: moderate
+        required: true
+      - name: current_solutions
+        description: Relevant products, workflows, or established alternatives and what they do.
+        detail_level: detailed
+        required: true
+      - name: competitive_gaps
+        description: Unmet needs, saturated patterns, trust gaps, and defensible whitespace.
+        detail_level: detailed
+        required: true
+  - category: Product direction
+    fields:
+      - name: novel_concepts
+        description: Three or more concrete concepts with value proposition and trade-offs.
+        detail_level: detailed
+        required: true
+      - name: recommended_flagship_concept
+        description: The strongest concept, why it wins, and which existing LifeCompass assets it reuses.
+        detail_level: detailed
+        required: true
+      - name: why_it_is_not_chatgpt_plus_journal
+        description: Structural differentiation that cannot be reproduced by a generic chat prompt alone.
+        detail_level: detailed
+        required: true
+      - name: user_flow
+        description: End-to-end Observe, Reflect, Understand, Commit, and Follow-up experience.
+        detail_level: detailed
+        required: true
+      - name: flagship_demo_moment
+        description: The clearest visual transformation judges can understand in under 45 seconds.
+        detail_level: moderate
+        required: true
+  - category: AI and data design
+    fields:
+      - name: gpt_5_6_role
+        description: Meaningful GPT-5.6 responsibilities, model choice, API capabilities, and why AI is essential.
+        detail_level: detailed
+        required: true
+      - name: data_inputs_and_grounding
+        description: User data used, provenance, evidence links, longitudinal context, and hallucination controls.
+        detail_level: detailed
+        required: true
+      - name: privacy_security_safety
+        description: API-key handling, consent, retention, deletion, sensitive-data boundaries, and wellbeing safeguards.
+        detail_level: detailed
+        required: true
+      - name: evaluation_and_success_metrics
+        description: Product outcomes, AI quality checks, safety tests, and demo-readiness measures.
+        detail_level: detailed
+        required: true
+  - category: Execution and judging
+    fields:
+      - name: implementation_plan_5_days
+        description: Prioritized daily scope that is realistic before the submission deadline.
+        detail_level: detailed
+        required: true
+      - name: dependencies_and_risks
+        description: Technical, product, schedule, policy, and testing risks with mitigations.
+        detail_level: detailed
+        required: true
+      - name: judging_criteria_mapping
+        description: Explicit mapping to Technological Implementation, Design, Potential Impact, and Quality of Idea.
+        detail_level: detailed
+        required: true
+      - name: what_not_to_build
+        description: Attractive but low-value or high-risk ideas to exclude from the deadline scope.
+        detail_level: moderate
+        required: true
+      - name: open_questions
+        description: Remaining uncertainties that materially affect the recommendation.
+        detail_level: brief
+        required: false
+      - name: sources
+        description: Direct source URLs with titles, dates when relevant, and source types.
+        detail_level: detailed
+        required: true
+reserved_fields:
+  - name: uncertain
+    description: List of fields containing values marked with [uncertain].

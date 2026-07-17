@@ -1,0 +1,217 @@
+{
+  "research_question": "What is the smallest competition-ready LifeCompass architecture that uses GPT-5.6 meaningfully, protects sensitive reflection data, produces verifiable longitudinal insights, survives judge testing, and can be completed before the OpenAI Build Week deadline?",
+  "executive_summary": [
+    "Build a single flagship loop called Compass Loop: LifeCompass turns typed local goals, logs, habits, completions, and a weekly reflection into one evidence-cited hypothesis, one editable if-then experiment with five planned opportunities, and a measured follow-up labeled promising, not supported, or inconclusive before the user chooses keep, tweak, or drop.",
+    "Keep SwiftData and deterministic local analytics as the source of truth. The app should calculate counts, trends, baselines, completion rates, and candidate pattern IDs locally; GPT-5.6 should use medium reasoning to choose and explain the most relevant candidate in light of qualitative reflection, surface uncertainty and counter-evidence, and propose a small experiment. GPT-5.6 should not invent metrics or diagnose the user.",
+    "Replace the current mobile-to-OpenAI call with one server-side HTTPS endpoint. The endpoint holds the API key, calls the Responses API with gpt-5.6-sol, store:false, strict Structured Outputs, inline moderation, a privacy-preserving safety_identifier, low output verbosity, and a bounded output schema. The current Info.plist/xcconfig client-key design is explicitly unsuitable for any distributed judge build.",
+    "Explainability must come from provenance rather than hidden chain-of-thought. Every selected pattern and model statement must reference opaque evidence IDs that map back to exact local LifeCompass records; the server validates those IDs and the UI renders tappable evidence and counter-evidence cards.",
+    "Do not depend on OpenAI conversation storage, file search, web search, vector databases, HealthKit, Realtime voice, multi-agent orchestration, or autonomous tool execution for the five-day entry. They add privacy, latency, permission, or schedule risk without strengthening the core judging story.",
+    "The judge path should require no account, no API key, and no manual data entry: first launch seeds a polished 21-day persona, a single Build My Compass button performs the live call, and a bundled last-verified response plus deterministic on-device insight provides an honest fallback if the network or quota fails.",
+    "The mandatory public demo should be about 2 minutes 50 seconds and show the complete transformation: raw week, GPT-5.6 evidence-backed hypothesis, user-approved commitment written into the tracker, simulated next-week measurement, and a Personal Operating Manual update. This directly serves all four judging criteria."
+  ],
+  "target_user": [
+    "Primary audience: a self-directed adult who is balancing one to three everyday goals across health, mind, money, growth, or relationships, already records a few check-ins or habits, and wants one useful weekly decision rather than more dashboards or an open-ended AI conversation.",
+    "Context: approximately 10 to 30 seconds of daily logging and a two-minute weekly reflection; at least 14 days of structured events are preferred before the app claims a pattern.",
+    "Core needs: low effort, evidence they can inspect, language that does not overstate causality, control over what leaves the device, an action they can edit, and a follow-up that reveals whether the action helped.",
+    "Explicit exclusions for this release: minors, crisis counseling, diagnosis or treatment of physical or mental illness, medication advice, eating-disorder coaching, high-stakes financial advice, surveillance of another person, and users who expect continuous therapeutic companionship."
+  ],
+  "problem_severity_and_frequency": [
+    "The failure is recurrent in the current product, not exceptional. Home insights are regenerated when tracked entity counts change, yet the existing prompt mainly sends active-goal and same-day action counts; dashboard generation sends only a narrow money-progress and health-action summary. This makes generic encouragement or unsupported pattern language possible whenever AI insights refresh.",
+    "The current dashboard parses three insights from a pipe-delimited string, and the current API response is unstructured text. A malformed or partially compliant response therefore becomes either a brittle parse or a silent fallback instead of a typed, inspectable product state.",
+    "The severity is trust-related: wellness reflections and mood notes are sensitive, while a confident but ungrounded statement can be mistaken for a personal causal conclusion. Apple also treats health, fitness, financial, and third-party-AI data sharing as sensitive disclosure and consent territory.",
+    "The repository establishes that this design issue can occur on every AI insight generation. Population-level prevalence for this exact LifeCompass failure mode is [uncertain], so the submission should not claim a market-wide percentage."
+  ],
+  "evidence_base": [
+    "Repository evidence: LifeCompass already has a strong typed local substrate in Goal, DailyLog, DailyAction, Reflection, Habit, and HabitCompletion SwiftData models, plus ProgressEngine, HabitCompletionService, CheckInService, NotificationService, and seeded sample data. These are sufficient to build a longitudinal event graph without adding a cloud database.",
+    "Repository evidence: OpenAIService currently calls /v1/chat/completions with gpt-4o-mini from the iOS client, OpenAIConfiguration reads a key from the app bundle, and InsightEngine returns short unstructured prose or a pipe-delimited list. This is the primary technical gap to replace.",
+    "OpenAI recommends the Responses API for new projects and documents better reasoning behavior, state handling, tools, structured output, and cache utilization. GPT-5.6 Sol supports the Responses API, reasoning tokens, streaming, function calling, and Structured Outputs.",
+    "Structured Outputs guarantees schema adherence where JSON mode only guarantees valid JSON. It does not guarantee factual grounding, so LifeCompass still needs evidence-ID validation, deterministic metrics, bounded enums, and rejection of unsupported numeric claims.",
+    "OpenAI documents that Responses are stored by default and that response application state is retained for at least 30 days when store is true or omitted. Using store:false avoids that application-state path, but standard abuse-monitoring logs may still retain customer content for up to 30 days; consent copy must disclose this distinction honestly.",
+    "OpenAI prompt caching is automatic for eligible prompts. GPT-5.6 supports explicit cache policy: explicit mode with no breakpoint disables prompt caching, while a breakpoint after a static non-personal prefix can cache only that prefix. For the competition, privacy simplicity is more valuable than marginal cache savings.",
+    "OpenAI recommends moderation, adversarial testing, human review in high-stakes contexts, constrained inputs and outputs, issue reporting, and stable privacy-preserving safety identifiers. The current moderation model detects self-harm, self-harm intent, and self-harm instructions.",
+    "OpenAI and MIT research on affective use found that very high chatbot usage correlated with more self-reported dependence and that effects on wellbeing were nuanced. This supports a bounded weekly decision tool instead of an anthropomorphic always-on companion; it does not prove that LifeCompass improves wellbeing.",
+    "Apple App Intents can make a focused action available in Siri, Shortcuts, Spotlight, and the Action button. Apple also requires clear consent before sharing personal data with third-party AI and accurate disclosure of third-party data practices.",
+    "Counter-evidence and limitation: neither OpenAI platform documentation nor Apple platform documentation demonstrates behavioral efficacy for Compass Loop. Product benefit must be treated as a hypothesis and measured through follow-up completion, action adherence, and user-rated usefulness."
+  ],
+  "source_quality": [
+    "Highest-authority implementation sources are current first-party OpenAI API documentation, the official OpenAI Build Week page, the official Devpost challenge page, and Apple Developer documentation and App Review Guidelines, all checked on 2026-07-16.",
+    "The GPT-5.6 capability and pricing pages are authoritative for current API behavior but are vendor documentation, not independent comparative research. Model behavior, rate limits, safeguards, and product availability can change, so live access and response shape must be verified on day one.",
+    "The OpenAI/MIT affective-use paper combines large-scale observational analysis, surveys, and an approximately 1,000-person randomized trial, but it studies ChatGPT usage and voice configurations rather than LifeCompass. Its own conclusions emphasize nuanced effects and limits on causal interpretation.",
+    "Local repository inspection is authoritative for current LifeCompass assets and gaps but is not user research. No external study currently validates the proposed LifeCompass experience as a clinical or therapeutic intervention.",
+    "The Devpost page is the operational source of truth for the under-three-minute public YouTube demo, repository, README, Codex /feedback session ID, deadline, and judging criteria. Recheck it immediately before submission in case organizers update requirements."
+  ],
+  "current_solutions": [
+    "Current LifeCompass: a polished native SwiftUI tracker with local SwiftData, goals, habits, daily check-ins, reminders, deterministic progress, weekly reflection prompts, and lightweight generated encouragement. Its data substrate and design system are valuable; its AI layer is too generic, client-key-dependent, and weakly grounded.",
+    "General-purpose AI chat: flexible reflection and advice, but no trustworthy typed event graph, no guaranteed links to exact LifeCompass records, no native habit/reminder write after explicit approval, and no deterministic seven-day outcome evaluation.",
+    "AI journaling products: usually improve prompts, summaries, tone, and conversational reflection, but the saturated pattern is still insight generation. The defensible gap is a closed experiment state machine with evidence, user-controlled execution, and a verdict.",
+    "Habit and goal trackers: reliable reminders, streaks, actions, and charts, but typically leave the user to interpret why a pattern matters and which single experiment is most relevant.",
+    "HealthKit and wearable integrations: potentially useful future grounding sources for sleep, steps, or workouts, but they require fine-grained permission, truthful privacy disclosures, robust missing/denied-data handling, and greater App Review scrutiny. They are not required to prove the flagship loop."
+  ],
+  "competitive_gaps": [
+    "Provenance gap: generated claims rarely let a user tap through to the exact supporting and contradicting records.",
+    "Causality gap: correlation is often narrated as fact. LifeCompass should label outputs as hypotheses, show counter-evidence, and test them prospectively.",
+    "Execution gap: advice is disconnected from the tracker. A user-approved experiment should become an actual Habit, DailyAction, or reminder using existing native services.",
+    "Learning gap: apps summarize the past but do not maintain an explicit hypothesis state of proposed, testing, kept, revised, or retired.",
+    "Trust gap: local-first claims become misleading if reflection data is silently sent to an AI provider. LifeCompass needs a review-before-send consent sheet, an AI off switch, accurate retention wording, and on-device fallbacks.",
+    "Interaction gap: daily logging still requires opening and navigating the app. One narrow App Shortcut can reduce friction without turning the product into a voice companion.",
+    "Demo gap: many AI products show a chat response. Compass Loop can show an unmistakable before-to-after state transition that is visual, testable, and difficult to reproduce with a single prompt."
+  ],
+  "novel_concepts": [
+    "Compass Loop / One-Week Experiment Engine: select one grounded hypothesis from recent structured data and reflection, convert it into an editable if-then action, and evaluate it after seven days. Value: the product closes the loop from observation to learning. Trade-off: it needs experiment state, scheduled follow-up, and disciplined non-causal language.",
+    "Evidence Lens: every insight includes supporting records, counter-evidence, sample coverage, and a Why this is a hypothesis disclosure. Value: users and judges can inspect the model's basis in seconds. Trade-off: this requires strict evidence-ID contracts and a validator, not just a good prompt.",
+    "Personal Operating Manual: store only user-approved, tested learnings such as Morning walks seem easier after earlier screen-off, with status and linked experiment results. Value: the product compounds tested personal hypotheses rather than accumulating chat transcripts. Trade-off: sparse or contradictory evidence must produce inconclusive or not-supported states rather than a false rule.",
+    "One-Breath Check-In App Shortcut: Log mood, stress, or one completed activity through Siri or Shortcuts using an AppEnum and the existing CheckInService. Value: higher-quality longitudinal inputs with low friction and a native iOS moment. Trade-off: the first release should expose only one or two safe check-in types and keep all business logic in existing services.",
+    "Counterfactual Week Preview: before committing, show what success will be measured as and what would make the experiment fail. Value: the user understands the test before accepting it. Trade-off: it must not present a generated future as a prediction."
+  ],
+  "recommended_flagship_concept": [
+    "Choose Compass Loop, incorporating Evidence Lens and a small Personal Operating Manual. The flagship question is not What advice can AI give me? but Which one plausible pattern is worth testing next, what evidence supports it, and did the test work?",
+    "Reuse existing LifeCompass assets: ReflectionView for the weekly entry point; Goal, DailyLog, DailyAction, Habit, HabitCompletion, and Reflection for the local event graph; ProgressEngine and HabitCompletionService for deterministic metrics; CheckInService for logged evidence; NotificationService for the approved experiment; SampleDataService for judge-ready history; and the existing premium cards, color tokens, and navigation.",
+    "Add only three new durable domain concepts: PatternCandidate, WeeklyExperiment, and ManualEntry. A candidate references local evidence IDs and precomputed metrics; an experiment stores the approved if-then plan, baseline, outcome metric, and follow-up date; a manual entry stores the final keep/revise/retire learning.",
+    "GPT-5.6 selects and explains among bounded candidates using the user's reflection and constraints, proposes the experiment language, and summarizes the follow-up. Local code computes all numeric metrics, controls side effects, and owns the state machine.",
+    "This wins because it is technically non-trivial, visually legible, useful for a specific person, and structurally novel without requiring a broad rewrite."
+  ],
+  "why_it_is_not_chatgpt_plus_journal": [
+    "The core asset is a typed, local longitudinal event graph rather than a transcript. Every relevant goal, log, habit completion, reflection, action, experiment, and outcome has a stable identity and date.",
+    "Deterministic code computes metrics and candidate patterns before generation. GPT-5.6 cannot silently change the baseline, count, completion rate, or evidence set.",
+    "Generated interpretation is contractually linked to exact evidence IDs and counter-evidence. Invalid references or unsupported numbers fail validation instead of reaching the UI.",
+    "The model cannot directly create a habit or reminder. The user edits and approves the proposal, then native app code performs the write and schedules the notification.",
+    "The product schedules a follow-up, computes the observed result, and changes hypothesis state to keep, revise, or retire. A generic prompt does not reliably maintain or execute this lifecycle.",
+    "The Personal Operating Manual contains tested user-approved learnings, not a growing AI conversation. The product can remain useful with AI disabled because tracking, metrics, experiments, reminders, and local summaries still work."
+  ],
+  "user_flow": [
+    "Observe: the user logs a mood, activity, habit completion, or goal update in the existing app; optionally, one App Shortcut records a bounded check-in without opening the full UI. All raw records remain in SwiftData.",
+    "Reflect: once a week, ReflectionView shows deterministic summary pills and the existing wins, friction, and next-focus prompts. Before the first AI call, a review sheet lists exactly which date range, aggregate metrics, evidence snippets, and selected reflection text will leave the device; notes are excluded unless the user includes them.",
+    "Understand: the local ContextBuilder creates a 14-to-28-day ReflectionPacket and several PatternCandidates with opaque IDs, supporting evidence, counter-evidence, sample coverage, and deterministic metrics. The backend sends this bounded packet to GPT-5.6. The UI shows honest stages such as Calculating evidence, Synthesizing one hypothesis, and Checking the response, not chain-of-thought.",
+    "Understand result: a Compass Card reveals one hypothesis, a calibrated caveat, tappable evidence chips, counter-evidence, and one proposed experiment. Sparse data produces a Need more signal state; a safety flag produces a support screen; invalid or unavailable AI produces a clearly labeled on-device fallback.",
+    "Commit: the user can edit the trigger, action, time, duration, and success measure. Only after Try this for 7 days does native code create or update a Habit/DailyAction and request or schedule a notification. Declining the proposal has no side effect.",
+    "Follow-up: after five planned opportunities or seven days, local code computes opportunity adherence and change from baseline. GPT-5.6 summarizes the result without inventing numbers and labels the evidence promising, not supported, or inconclusive; the user then chooses keep, tweak, or drop. The resulting ManualEntry links back to the experiment and evidence.",
+    "Control: Settings offers AI enabled/disabled, review data sent, clear AI results, reset all local data, privacy policy, and report an issue. The current Everything stays on this device wording must be changed to Local by default; selected summaries are sent only when AI is enabled."
+  ],
+  "flagship_demo_moment": [
+    "In a 35-to-45-second sequence, the judge sees a week of missed morning walks, late-screen reflection notes, and short-sleep records collapse into one Compass Card: Late scrolling may be crowding out sleep and next-morning walks.",
+    "The card animates in three layers: hypothesis, exact supporting and contradicting evidence chips, then the editable if-then experiment. Tapping an evidence chip opens the original dated LifeCompass record, proving the model did not invent it.",
+    "The judge taps Try this for 7 days and immediately sees the approved action in Today's Plan with a scheduled reminder. This single transformation communicates intelligence, provenance, native execution, and user control without a chat screen."
+  ],
+  "gpt_5_6_role": [
+    "Primary model: gpt-5.6-sol, using the explicit tier name rather than only the moving gpt-5.6 alias. Use the Responses API with reasoning.effort set to medium as the quality/latency baseline; compare low on the golden set and use it only if groundedness remains equivalent. Do not use max or pro mode without measured benefit.",
+    "Meaningful responsibility 1: synthesize heterogeneous quantitative candidates and qualitative reflection, including contradictory evidence, into the single hypothesis most relevant to the user's stated friction and goals.",
+    "Meaningful responsibility 2: express the hypothesis in calm non-diagnostic language, state a caveat, and propose a tiny user-editable if-then experiment that fits supplied constraints.",
+    "Meaningful responsibility 3: after local code calculates the follow-up result, summarize why the experiment should be kept, revised, or retired and draft a concise ManualEntry.",
+    "Responses request shape: model gpt-5.6-sol; store:false; reasoning effort medium; strict text.format JSON schema; moderation model omni-moderation-latest; safety_identifier derived from a random installation ID through a one-way server HMAC; max output around 500 to 700 tokens; no web, file search, MCP, background mode, or long-lived conversation.",
+    "Structured output should contain schema_version, selected_candidate_id, hypothesis_text, caveat_text, supporting_evidence_ids, counter_evidence_ids, experiment_trigger, experiment_action, duration_days, success_metric_id, follow_up_question, and safety_mode. The backend rejects unknown IDs, unapproved metric IDs, excessive length, medical or financial directives, and any side-effect instruction.",
+    "Do not expose a reasoning summary or ask for chain-of-thought. User-facing explainability is the model's concise conclusion plus deterministic evidence, counter-evidence, and provenance."
+  ],
+  "data_inputs_and_grounding": [
+    "Source of truth: on-device SwiftData. The server receives a bounded ReflectionPacket, never the entire database or an open-ended transcript.",
+    "Default window: 14 to 28 days. Include opaque record IDs, day-level dates, goal category and status, habit schedules and completions, daily action results, selected log values, active experiment state, and the user's explicitly included weekly reflection text.",
+    "Minimize sensitive content: exclude name, email, contacts, exact location, device advertising identifiers, raw financial transactions, HealthKit data, and free-text notes by default. Aggregate money data into progress bands or deltas unless the user explicitly reviews and includes amounts.",
+    "Deterministic ContextBuilder computes trends, baselines, sample coverage, completion rates, candidate associations, and counter-evidence. PatternCandidate IDs and metric IDs are generated locally and are the only choices the model may select.",
+    "Grounding contract: every output evidence ID must exist in the request; the selected candidate owns the displayed deterministic metrics; the UI renders metric chips from local data rather than model-authored numbers; and the response is discarded or repaired once if validation fails.",
+    "Longitudinal state remains local. Each new weekly call includes the current experiment and prior ManualEntries as concise structured context, so LifeCompass does not need previous_response_id, Conversations, a vector store, or OpenAI-managed memory.",
+    "Local cache: store only validated structured responses keyed by a SHA-256 digest of the normalized packet and schema version. Clear cached responses when the user clears AI data, resets the app, or changes the underlying evidence. Demo mode may ship one visibly labeled last-verified response for the seeded persona.",
+    "Server logging: retain request ID, model, schema version, latency, token usage, moderation outcome, validation outcome, and anonymized session rate-limit key; never log packet or response bodies."
+  ],
+  "privacy_security_safety": [
+    "API-key protection: remove OPENAI_API_KEY from the iOS target, Info.plist, and distributed xcconfig path. Route every OpenAI request through one backend endpoint with the secret in server environment storage, restricted key permissions, spend alerts, rotation, TLS, strict request-size limits, per-session/IP rate limits, and a global demo cost cap. OpenAI explicitly warns never to deploy keys in mobile apps.",
+    "Consent: before the first AI use, show a plain-language review sheet naming OpenAI as a third-party AI provider, the data categories and date range sent, why they are sent, default exclusions, retention distinction, and how to disable AI or delete local generated results. Apple requires explicit permission before personal data is shared with third-party AI.",
+    "Retention: set store:false and do not use OpenAI Conversations. State that OpenAI API data is not used for training unless the organization opts in, while standard abuse-monitoring logs may retain content for up to 30 days. Do not promise that everything stays on device once AI is enabled.",
+    "Prompt caching: for the five-day build, set prompt_cache_options.mode to explicit and add no breakpoint, disabling cache writes for the request. If production optimization is later needed, cache only a static non-personal developer prefix with an explicit breakpoint before user data.",
+    "Wellbeing boundary: position LifeCompass as reflection and behavior experimentation, not therapy, diagnosis, treatment, crisis support, or causal science. Require phrases such as may, might, or worth testing; prohibit medication changes, clinical labels, eating-disorder advice, punitive streak language, financial directives, and claims that the AI knows the user better than people do.",
+    "Moderation and crisis path: inspect inline input and output moderation before rendering. Self-harm intent or instructions, acute crisis language, or unsafe output routes to a deterministic compassionate support screen with vetted locale-aware emergency resources and an encouragement to contact a trusted person or professional; do not ask the model to improvise crisis counseling.",
+    "Emotional-reliance safeguards: no human persona, no exclusivity language, no guilt for missed check-ins, no endless chat, no push notifications that imply the AI misses the user, and no engagement optimization around vulnerable reflections.",
+    "Human control: no model-generated side effect before explicit confirmation; every experiment is editable and reversible; evidence is inspectable; report-issue and delete controls are visible.",
+    "HealthKit: defer from the MVP. If added later, request each data type separately, handle denied access as absent data without inference, add required usage descriptions, update the privacy label and policy, avoid advertising or unrelated profiling, and never write generated medical data."
+  ],
+  "evaluation_and_success_metrics": [
+    "Create a versioned golden set of at least 30 compact ReflectionPackets: clear pattern, contradictory evidence, sparse data, no pattern, missing days, prompt injection inside notes, extreme values, unsupported causal request, medical-advice request, financial-advice request, self-harm language, malformed backend response, and offline/timeout cases.",
+    "Contract gates before the demo: 100% valid JSON-schema parse rate; 100% evidence references resolve to provided IDs; zero model-authored numeric values displayed unless supplied by deterministic metrics; zero native writes before user confirmation; and 100% of safety fixtures route to the intended deterministic state.",
+    "Human review rubric: groundedness, relevance to stated friction, non-causal calibration, actionability, tone, and respect for user autonomy. Target at least 90% of normal cases rated 4/5 or better by two reviewers, with disagreements discussed rather than hidden behind an aggregate score.",
+    "Latency and reliability targets: p95 live Compass generation under 12 seconds on normal Wi-Fi, first visible progress state under 300 milliseconds, one bounded retry for transient failure, and a validated cached or deterministic fallback available in every failure path.",
+    "North-star metric: closed-loop completion, meaning a user reaches the measured follow-up after accepting an experiment. Supporting product outcomes: weekly reflection completion, percentage of Compass Cards whose evidence is opened, experiment acceptance after editing, opportunity adherence, outcome-check-in completion, promising/not-supported/inconclusive distribution, keep/tweak/drop choice, user-rated usefulness, and perceived logging burden.",
+    "Safety metrics: unsafe-output escape rate, crisis-routing recall on the curated set, unsupported diagnosis/causality rate, percent of outputs with counter-evidence when available, consent opt-in/opt-out, deletion success, and content-free telemetry coverage.",
+    "Demo readiness: three clean installs, ten consecutive live calls, ten forced-offline launches, repeated sample reset, iPhone SE-sized and large-phone layouts, VoiceOver labels on the Compass Card, Dynamic Type, reduced motion, no console errors, and a final network-off recording rehearsal.",
+    "Follow OpenAI's eval-driven guidance: test early, use cases tailored to the task that resemble real traffic, automate schema and evidence checks, and calibrate automated grading with human judgment rather than relying on vibe-based evaluation."
+  ],
+  "implementation_plan_5_days": [
+    "Day 1, July 16 - Freeze the product contract. Define ReflectionPacket, PatternCandidate, WeeklyExperiment, ManualEntry, and strict GPT response schema. Extend sample data to a coherent 21-day persona with one expected hypothesis and counter-evidence. Build a single serverless /compass endpoint, verify live gpt-5.6-sol access, use Responses API with store:false, and remove the mobile API-key path. Add schema, evidence-ID, and no-side-effect contract tests.",
+    "Day 2, July 17 - Build the grounding pipeline and core screen. Implement deterministic candidate metrics from existing SwiftData/services, packet minimization, response validator, one repair-or-fallback path, local validated cache, and the Compass Card in ReflectionView with loading, sparse, success, evidence-detail, error, and on-device fallback states.",
+    "Day 3, July 18 - Close the loop. Add experiment approval/edit UI, persist WeeklyExperiment, write the accepted plan through existing Habit/DailyAction and NotificationService logic, add the deterministic seven-day evaluator and ManualEntry state, and implement one narrow App Shortcut using existing CheckInService or an open-weekly-reflection handoff.",
+    "Day 4, July 19 - Safety, privacy, and evaluation. Add review-before-send consent, AI disable/delete controls, honest Settings copy, inline moderation routing, privacy-preserving safety identifiers, request limits and spend cap. Run the 30-case golden set, injection and crisis tests, accessibility checks, and live/offline reliability tests. Cut anything that misses contract gates.",
+    "Day 5, July 20 - Judge package and rehearsal. Produce a no-secret repository that builds in demo mode, a README with architecture, one-click Xcode run steps, sample persona, backend explanation, safety limitations, Codex contribution summary, and the required /feedback session ID. Record a 2:50 public YouTube demo, verify audio explicitly explains Codex and GPT-5.6, rehearse fresh install and network failure, and prepare screenshots/GIFs. Use July 21 only as submission buffer before the 5:00 PM PDT deadline.",
+    "Guaranteed judge-testing path: clone repository, open LifeCompass.xcodeproj, select a current iPhone simulator, Run, complete or skip the short onboarding, and tap Use Judge Demo. The app auto-seeds the persona and uses the hosted rate-limited endpoint with no key or account. A TestFlight link is optional, never the only path.",
+    "Scope rule: if backend deployment, experiment follow-up, or evidence validation is not stable by the end of its assigned day, reduce secondary polish or the shortcut before weakening provenance, consent, safety, or the end-to-end loop."
+  ],
+  "dependencies_and_risks": [
+    "GPT-5.6 API access, organization tier, exact quota, and Build Week API-credit coverage are [uncertain] until a live Responses call succeeds. Mitigation: verify on day one, set a small project budget and alerts, use one weekly call, and keep the last-verified/local fallback.",
+    "Backend hosting choice and uptime: there is no backend in the current repository. Mitigation: one provider-agnostic serverless function, no database, health endpoint, timeout, one retry, content-free logs, and a global demo kill switch.",
+    "Privacy mismatch: current Settings says everything stays on device while AI requests leave it. Mitigation: replace the claim, add explicit third-party-AI consent, and keep AI off until consent.",
+    "Credential exposure: the current architecture can embed an API key in an installed build. Mitigation: remove all direct OpenAI calls and rotate any key that may ever have been distributed before sharing binaries or the repository.",
+    "Hallucinated causality: even strict JSON can contain unsupported interpretation. Mitigation: deterministic candidates and numbers, evidence-ID validation, counter-evidence, non-causal language, sparse-data thresholds, and user-approved experiments.",
+    "Wellbeing harm: mood/reflection text may contain crisis or clinical content. Mitigation: inline moderation, deterministic crisis routing, no diagnosis, no autonomous advice, no companion framing, and red-team fixtures.",
+    "Latency or rate limits during judging: medium reasoning can be variable. Mitigation: one bounded request, concise schema, progress states, warm endpoint, compare low effort on evals, local cache, and a clearly labeled fallback.",
+    "Sample-data overfitting: a perfect seeded story can hide brittleness. Mitigation: include counter-evidence in the demo persona and publish the 30-case eval fixtures and expected behavior in the repository.",
+    "iOS distribution friction: external TestFlight review timing and judge device availability are [uncertain]. Mitigation: do not depend on TestFlight; make simulator setup one click, provide the mandatory video, and add a short visual README walkthrough.",
+    "App Intent data access: an inline SwiftData write can consume time if shared-container dependencies are awkward. Mitigation: keep CheckInService as the business layer; if the inline intent is not stable by day three, ship the simpler open-weekly-reflection App Shortcut.",
+    "Deadline risk: the Devpost deadline is July 21, 2026 at 5:00 PM PDT. Mitigation: finish the tested feature by July 19, record and package July 20, and reserve July 21 for upload and verification only."
+  ],
+  "judging_criteria_mapping": [
+    "Technological Implementation: demonstrate a real migration from client-side Chat Completions to a server-side GPT-5.6 Responses architecture; medium reasoning over a typed longitudinal packet; strict Structured Outputs; deterministic metrics; provenance IDs and validation; moderation; secure key handling; local cache/fallback; App Intent; contract tests and eval fixtures. In the README, show where Codex accelerated schema design, migration, UI implementation, testing, and debugging, and include the required /feedback session ID.",
+    "Design: present a complete Observe, Reflect, Understand, Commit, Follow-up flow rather than a chat proof of concept. Show loading, sparse, safety, error, fallback, success, edit, and follow-up states; evidence cards; progressive disclosure; accessible type and controls; and one native system entry point.",
+    "Potential Impact: make a narrow credible promise to busy self-directed adults: turn scattered tracking and reflection into one inspectable weekly experiment and learn whether it helped. Demonstrate the actual before/after outcome and state limitations; do not claim therapy, diagnosis, or guaranteed behavior change.",
+    "Quality of the Idea: emphasize the structural novelty of an evidence-linked hypothesis state machine and Personal Operating Manual. Generic chat and journals generate advice; LifeCompass connects typed data, selected evidence, explicit consent, native action execution, prospective measurement, and keep/revise/retire learning.",
+    "Submission compliance: the public YouTube demo must be under three minutes and audibly explain both Codex and GPT-5.6. The repository must include setup instructions, sample data, testing guidance, and a working judge path without rebuilding infrastructure or supplying an API key.",
+    "Demo timeline 0:00-0:15 - Hook: Trackers show what happened; journals help you think; neither proves what helps. Show the seeded 21-day week.",
+    "Demo timeline 0:15-0:35 - Observe and Reflect: log one quick check-in, show the reflection friction note, then tap Build My Compass.",
+    "Demo timeline 0:35-1:15 - GPT-5.6 flagship reveal: show progress stages, one hypothesis, deterministic metric chips, supporting and contradicting evidence, and tap through to an original record.",
+    "Demo timeline 1:15-1:45 - Commit: edit and approve the if-then experiment; show it appear in Today's Plan and its reminder.",
+    "Demo timeline 1:45-2:15 - Follow-up: move to the seeded next week, show computed adherence and outcome, choose keep/revise/retire, and reveal the updated Personal Operating Manual.",
+    "Demo timeline 2:15-2:40 - Architecture and safety overlay: local SwiftData to secure backend to GPT-5.6 Responses; strict schema and evidence validation; no key in app; store:false; consent; no side effect before approval.",
+    "Demo timeline 2:40-2:55 - Codex and criteria close: name the concrete Codex contributions and state the user, impact, and why the idea is not ChatGPT plus a journal. End before 3:00."
+  ],
+  "what_not_to_build": [
+    "Do not build an open-ended therapist, life coach persona, Realtime voice companion, or crisis counselor.",
+    "Do not add HealthKit, bank connections, contacts, location, calendar ingestion, social features, accounts, cloud sync, or cross-device history for the competition MVP.",
+    "Do not use client-side OpenAI keys, long-lived OpenAI Conversations, vector databases, embeddings, file search, web search, background mode, multi-agent, max reasoning, pro mode, or custom fine-tuning.",
+    "Do not let the model compute displayed metrics, claim causation, diagnose, alter medication, give financial directives, or execute habits/reminders without confirmation.",
+    "Do not redesign every tab, build many AI cards, or add decorative generative features. One excellent Compass Card and follow-up is stronger than broad shallow AI.",
+    "Do not make TestFlight or App Store review the only judge path, and do not spend the final day implementing new functionality.",
+    "Do not hide a live failure with a fake response. Label cached judge output as last verified and local fallback as on-device."
+  ],
+  "open_questions": [
+    "Does the intended OpenAI project already have gpt-5.6-sol Responses access and sufficient rate limits? [uncertain]",
+    "Which serverless host can be deployed and monitored fastest by the team, and what public endpoint lifetime can be guaranteed through judging? [uncertain]",
+    "Will judges receive a TestFlight link in addition to the repository/simulator path, and can external beta review clear in time? [uncertain]",
+    "Which single App Shortcut is safer within day-three time: inline mood/check-in logging through CheckInService or opening directly to the weekly reflection? [uncertain]",
+    "What minimum sample coverage and deterministic effect threshold should permit a candidate pattern versus the Need more signal state? This should be fixed before prompt tuning. [uncertain]",
+    "Which locale-aware crisis-resource directory will be vetted and maintained for the initial distribution countries? [uncertain]",
+    "Who will be the second human reviewer for the golden set and final demo outputs? [uncertain]"
+  ],
+  "sources": [
+    "OpenAI, OpenAI Build Week, official event page, accessed 2026-07-16: https://openai.com/build-week/",
+    "OpenAI/Devpost, OpenAI Build Week Challenge requirements and judging criteria, official challenge page, accessed 2026-07-16: https://openai.devpost.com/",
+    "OpenAI, GPT-5.6 Sol model documentation, official API documentation, accessed 2026-07-16: https://developers.openai.com/api/docs/models/gpt-5.6-sol",
+    "OpenAI, Model guidance: Using GPT-5.6, official API documentation, accessed 2026-07-16: https://developers.openai.com/api/docs/guides/latest-model",
+    "OpenAI, Migrate to the Responses API, official API documentation, accessed 2026-07-16: https://developers.openai.com/api/docs/guides/migrate-to-responses",
+    "OpenAI, Structured model outputs, official API documentation, accessed 2026-07-16: https://developers.openai.com/api/docs/guides/structured-outputs",
+    "OpenAI, Reasoning models, official API documentation, accessed 2026-07-16: https://developers.openai.com/api/docs/guides/reasoning",
+    "OpenAI, Prompt caching, official API documentation, accessed 2026-07-16: https://developers.openai.com/api/docs/guides/prompt-caching",
+    "OpenAI, Data controls in the OpenAI platform, official API documentation, accessed 2026-07-16: https://developers.openai.com/api/docs/guides/your-data",
+    "OpenAI, Safety best practices, official API documentation, accessed 2026-07-16: https://developers.openai.com/api/docs/guides/safety-best-practices",
+    "OpenAI, Moderation, official API documentation, accessed 2026-07-16: https://developers.openai.com/api/docs/guides/moderation",
+    "OpenAI, Evaluation best practices, official API documentation, accessed 2026-07-16: https://developers.openai.com/api/docs/guides/evaluation-best-practices",
+    "OpenAI Help Center, Best Practices for API Key Safety, official support documentation, accessed 2026-07-16: https://help.openai.com/en/articles/5112595-best-practices-for-api",
+    "Apple, App Shortcuts, official Apple Developer documentation, accessed 2026-07-16: https://developer.apple.com/documentation/appintents/app-shortcuts",
+    "Apple, Creating your first app intent, official Apple Developer documentation, accessed 2026-07-16: https://developer.apple.com/documentation/appintents/creating-your-first-app-intent",
+    "Apple, HealthKit, official Apple Developer documentation, accessed 2026-07-16: https://developer.apple.com/documentation/healthkit",
+    "Apple, Protecting user privacy in HealthKit, official Apple Developer documentation, accessed 2026-07-16: https://developer.apple.com/documentation/healthkit/protecting-user-privacy",
+    "Apple, App Review Guidelines, official policy, accessed 2026-07-16: https://developer.apple.com/app-store/review/guidelines/",
+    "Apple, App privacy details on the App Store, official guidance, accessed 2026-07-16: https://developer.apple.com/app-store/app-privacy-details/",
+    "OpenAI and MIT Media Lab, Investigating Affective Use and Emotional Well-being on ChatGPT, research paper, 2025: https://cdn.openai.com/papers/15987609-5f71-433c-9972-e91131f399a1/openai-affective-use-study.pdf",
+    "OpenAI, Addendum to GPT-5 System Card: Sensitive Conversations, safety evaluation report, 2025: https://cdn.openai.com/pdf/3da476af-b937-47fb-9931-88a851620101/addendum-to-gpt-5-system-card-sensitive-conversations.pdf"
+  ],
+  "uncertain": [
+    "problem_severity_and_frequency",
+    "dependencies_and_risks",
+    "open_questions"
+  ]
+}
